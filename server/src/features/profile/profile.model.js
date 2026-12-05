@@ -40,6 +40,11 @@ const profileSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    avatarUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     addresses: {
       type: [dynamicFieldSchema],
       default: [],

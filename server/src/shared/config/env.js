@@ -38,6 +38,7 @@ export function getEnvConfig() {
     process.env.MONGODB_URI?.trim() || 'mongodb://127.0.0.1:27017/personal_tracker';
   const tokenSecret = process.env.TOKEN_SECRET || 'personal-tracker-secret';
   const corsOrigins = parseCorsOrigins(process.env.CORS_ORIGINS);
+  const cloudinaryUrl = process.env.CLOUDINARY_URL?.trim() || '';
 
   return {
     port,
@@ -45,5 +46,6 @@ export function getEnvConfig() {
     tokenSecret,
     mongoUri,
     corsOrigins,
+    cloudinaryUrl,
   };
 }

@@ -6,7 +6,12 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { fetchProfile, saveProfile } from '../services/profileApi';
+import {
+  deleteProfileAvatar,
+  fetchProfile,
+  saveProfile,
+  uploadProfileAvatar,
+} from '../services/profileApi';
 
 const ProfileContext = createContext(null);
 
@@ -14,6 +19,7 @@ function useProfileState() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
@@ -48,13 +54,46 @@ function useProfileState() {
     }
   }, []);
 
+  const uploadAvatar = useCallback(async (imageDataUri) => {
+    setUploadingAvatar(true);
+    setError('');
+    try {
+      const res = await uploadProfileAvatar(imageDataUri);
+      setProfile(res.profile);
+      return res.profile;
+    } catch (err) {
+      setError(err.message || 'Failed to upload profile photo.');
+      throw err;
+    } finally {
+      setUploadingAvatar(false);
+    }
+  }, []);
+
+  const removeAvatar = useCallback(async () => {
+    setUploadingAvatar(true);
+    setError('');
+    try {
+      const res = await deleteProfileAvatar();
+      setProfile(res.profile);
+      return res.profile;
+    } catch (err) {
+      setError(err.message || 'Failed to remove profile photo.');
+      throw err;
+    } finally {
+      setUploadingAvatar(false);
+    }
+  }, []);
+
   return {
     profile,
     loading,
     saving,
+    uploadingAvatar,
     error,
     refresh: load,
     updateProfile: update,
+    uploadAvatar,
+    removeAvatar,
   };
 }
 

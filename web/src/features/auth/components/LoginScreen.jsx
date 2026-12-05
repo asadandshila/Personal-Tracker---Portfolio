@@ -1,11 +1,11 @@
-import { AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import logoImg from '../../../assets/Logo.png';
 import { FormField } from '../../../shared/components/FormField';
 import { useAuth } from '../hooks/useAuth';
 import './LoginScreen.scss';
 
-export function LoginScreen() {
+export function LoginScreen({ onBack, onSuccess }) {
   const { login } = useAuth();
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -23,6 +23,9 @@ export function LoginScreen() {
     setError('');
     try {
       await login(password);
+      if (onSuccess) {
+        onSuccess();
+      }
     } catch (err) {
       setError(err.message || 'Login failed.');
     } finally {
@@ -38,15 +41,14 @@ export function LoginScreen() {
             <img src={logoImg} alt="Personal Tracker Logo" />
           </figure>
           <h1>Personal Tracker</h1>
-          <p>Sign in using your private ENV password to access your profile and trackers.</p>
         </header>
 
         <form onSubmit={handleSubmit}>
           <FormField
-            label="Access Password"
+            label="Password"
             value={password}
             onChange={setPassword}
-            placeholder="Enter APP_PASSWORD"
+            placeholder="Enter password"
             type={showPassword ? 'text' : 'password'}
             rightElement={
               <button
@@ -68,8 +70,15 @@ export function LoginScreen() {
           ) : null}
 
           <button type="submit" disabled={submitting}>
-            {submitting ? 'Verifying...' : 'Unlock Workspace'}
+            {submitting ? 'Verifying...' : 'Track Now'}
           </button>
+
+          {onBack ? (
+            <button type="button" data-back onClick={onBack}>
+              <ArrowLeft size={15} />
+              <span>Back to Profile</span>
+            </button>
+          ) : null}
         </form>
       </div>
     </main>

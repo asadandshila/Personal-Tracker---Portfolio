@@ -10,21 +10,25 @@ export function parseLocationPath(pathname = window.location.pathname) {
     .map((part) => part.trim().toLowerCase())
     .filter(Boolean);
 
-  if (segments[0] === 'profile') {
-    return { page: 'profile', tab: 'habit' };
+  if (segments[0] === 'login') {
+    return { page: 'login', tab: 'habit' };
   }
 
-  if (segments[0] === 'tracker' && TRACKER_TABS.has(segments[1])) {
-    return { page: 'tracker', tab: segments[1] };
+  if (segments[0] === 'tracker') {
+    const tab = TRACKER_TABS.has(segments[1]) ? segments[1] : 'habit';
+    return { page: 'tracker', tab };
   }
 
-  return { page: 'tracker', tab: 'habit' };
+  return { page: 'profile', tab: 'habit' };
 }
 
 export function buildLocationPath(page, tab = 'habit') {
-  if (page === 'profile') {
-    return '/profile';
+  if (page === 'login') {
+    return '/login';
   }
-  const safeTab = TRACKER_TABS.has(tab) ? tab : 'habit';
-  return `/tracker/${safeTab}`;
+  if (page === 'tracker') {
+    const safeTab = TRACKER_TABS.has(tab) ? tab : 'habit';
+    return `/tracker/${safeTab}`;
+  }
+  return '/';
 }

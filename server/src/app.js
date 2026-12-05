@@ -56,14 +56,20 @@ export function createApp(env, models = {}) {
 
   app.use(corsMiddleware);
   app.options('*', corsMiddleware);
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '8mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'personal-tracker-api' });
   });
 
   app.use('/api/auth', createAuthRoutes(env, requireAuth));
-  app.use('/api/profile', requireAuth, createProfileRoutes(profileModel));
+  app.use(
+    '/api/profile',
+    createProfileRoutes(profileModel, requireAuth, {
+      cloudinaryUrl: env?.cloudinaryUrl,
+      uploadAvatar: models.uploadAvatar,
+    }),
+  );
   app.use('/api/habits', requireAuth, createHabitsRoutes(habitModel));
   app.use('/api/finance', requireAuth, createFinanceRoutes(financeModel));
   app.use('/api/tasks', requireAuth, createTasksRoutes(taskModel));

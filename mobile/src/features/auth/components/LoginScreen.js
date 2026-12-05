@@ -14,7 +14,7 @@ import { colors } from '../../../shell/theme';
 import { useAuth } from '../hooks/useAuth';
 import { styles } from './LoginScreen.styles';
 
-export function LoginScreen() {
+export function LoginScreen({ onBack, onSuccess }) {
   const { login } = useAuth();
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -31,6 +31,9 @@ export function LoginScreen() {
     setError('');
     try {
       await login(password);
+      if (onSuccess) {
+        onSuccess();
+      }
     } catch (err) {
       setError(err.message || 'Login failed.');
     } finally {
@@ -53,17 +56,14 @@ export function LoginScreen() {
               <Ionicons name="shield-checkmark" size={28} color={colors.primary} />
             </View>
             <Text style={styles.title}>Personal Tracker</Text>
-            <Text style={styles.subtitle}>
-              Sign in using your private ENV password to access your profile and trackers.
-            </Text>
           </View>
 
           <View style={styles.card}>
             <FormField
-              label="Access Password"
+              label="Password"
               value={password}
               onChangeText={setPassword}
-              placeholder="Enter APP_PASSWORD"
+              placeholder="Enter password"
               secureTextEntry={!showPassword}
               autoCapitalize="none"
               rightElement={
@@ -90,9 +90,16 @@ export function LoginScreen() {
               disabled={submitting}
             >
               <Text style={styles.loginButtonText}>
-                {submitting ? 'Verifying...' : 'Unlock Workspace'}
+                {submitting ? 'Verifying...' : 'Track Now'}
               </Text>
             </Pressable>
+
+            {onBack ? (
+              <Pressable style={styles.backBtn} onPress={onBack} hitSlop={8}>
+                <Ionicons name="arrow-back" size={15} color={colors.textSecondary} />
+                <Text style={styles.backBtnText}>Back to Profile</Text>
+              </Pressable>
+            ) : null}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

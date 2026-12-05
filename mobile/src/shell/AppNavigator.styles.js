@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, spacing } from './theme';
+import { colors, radius, spacing } from './theme';
 
 export const styles = StyleSheet.create({
   safeArea: {
@@ -17,6 +17,8 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   headerTitle: {
+    flex: 1,
+    marginRight: spacing.sm,
     fontSize: 19,
     fontWeight: '800',
     color: colors.textPrimary,
@@ -32,6 +34,20 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: colors.textSecondary,
+  },
+  trackNowBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.primary,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 7,
+    borderRadius: radius.full,
+  },
+  trackNowText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
   body: {
     flex: 1,

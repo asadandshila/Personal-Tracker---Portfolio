@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useState } from 'react';
 import {
   Alert,
+  Image,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -11,6 +13,7 @@ import {
 import { FormField } from '../../../shared/components/FormField';
 import { LoadingView } from '../../../shared/components/LoadingView';
 import { colors } from '../../../shell/theme';
+import { useAuth } from '../../auth/hooks/useAuth';
 import { useProfile } from '../hooks/useProfile';
 import { DynamicFieldList } from './DynamicFieldList';
 import { styles } from './ProfileScreen.styles';
@@ -20,7 +23,18 @@ function createTempId(prefix) {
 }
 
 export function ProfileScreen() {
-  const { profile, loading, saving, error, refresh, updateProfile } = useProfile();
+  const { isAuthenticated } = useAuth();
+  const {
+    profile,
+    loading,
+    saving,
+    uploadingAvatar,
+    error,
+    refresh,
+    updateProfile,
+    uploadAvatar,
+    removeAvatar,
+  } = useProfile();
   const [editing, setEditing] = useState({
     name: false,
     bio: false,
@@ -33,6 +47,12 @@ export function ProfileScreen() {
     addresses: [],
     education: [],
   });
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setEditing({ name: false, bio: false, addresses: false, education: false });
+    }
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (!profile) return;
@@ -53,6 +73,7 @@ export function ProfileScreen() {
   }
 
   function startSectionEdit(sectionKey) {
+    if (!isAuthenticated) return;
     setEditing((prev) => ({ ...prev, [sectionKey]: true }));
   }
 
@@ -148,6 +169,54 @@ export function ProfileScreen() {
     }
   }
 
+  async function handlePickAvatar() {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert('Permission Needed', 'Please allow photo library access to upload a picture.');
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.75,
+      base64: true,
+    });
+
+    if (result.canceled || !result.assets?.[0]) {
+      return;
+    }
+
+    const asset = result.assets[0];
+    if (!asset.base64) {
+      Alert.alert('Error', 'Could not read image data from selected photo.');
+      return;
+    }
+
+    const mimeType = asset.mimeType || 'image/jpeg';
+    try {
+      await uploadAvatar(`data:${mimeType};base64,${asset.base64}`);
+    } catch (err) {
+      Alert.alert('Upload Failed', err.message || 'Could not upload profile photo.');
+    }
+  }
+
+  function handleRemoveAvatar() {
+    Alert.alert('Remove Photo', 'Remove your profile picture?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Remove',
+        style: 'destructive',
+        onPress: () => {
+          removeAvatar().catch((err) =>
+            Alert.alert('Error', err.message || 'Could not remove profile photo.'),
+          );
+        },
+      },
+    ]);
+  }
+
   const displayName = editing.name ? draft.name : profile?.name || '';
   const initials = (displayName || 'U')
     .split(/\s+/)
@@ -172,21 +241,54 @@ export function ProfileScreen() {
         <View style={styles.nameSection}>
           <View style={styles.heroTopRow}>
             <View style={styles.identityRow}>
-              <View style={styles.avatar}>
-                <Text style={styles.avatarText}>{initials || 'U'}</Text>
-              </View>
+              {profile?.avatarUrl ? (
+                <Image source={{ uri: profile.avatarUrl }} style={styles.avatarImage} />
+              ) : (
+                <View style={styles.avatar}>
+                  <Text style={styles.avatarText}>{initials || 'U'}</Text>
+                </View>
+              )}
               <View style={styles.nameBlock}>
                 <Text style={styles.fieldCaption}>Name</Text>
                 <Text style={styles.name}>{profile?.name || 'Your Name'}</Text>
               </View>
             </View>
-            {!editing.name ? (
+            {isAuthenticated && !editing.name ? (
               <Pressable style={styles.editBtn} onPress={() => startSectionEdit('name')}>
                 <Ionicons name="create-outline" size={15} color={colors.primary} />
                 <Text style={styles.editBtnText}>Edit</Text>
               </Pressable>
             ) : null}
           </View>
+
+          {isAuthenticated ? (
+            <View style={styles.photoActionsRow}>
+              <Pressable
+                style={[styles.photoBtn, uploadingAvatar && styles.disabledBtn]}
+                onPress={handlePickAvatar}
+                disabled={uploadingAvatar}
+              >
+                <Ionicons name="camera-outline" size={15} color={colors.textPrimary} />
+                <Text style={styles.photoBtnText}>
+                  {uploadingAvatar
+                    ? 'Uploading...'
+                    : profile?.avatarUrl
+                      ? 'Change Photo'
+                      : 'Upload Photo'}
+                </Text>
+              </Pressable>
+              {profile?.avatarUrl ? (
+                <Pressable
+                  style={[styles.removePhotoBtn, uploadingAvatar && styles.disabledBtn]}
+                  onPress={handleRemoveAvatar}
+                  disabled={uploadingAvatar}
+                >
+                  <Ionicons name="trash-outline" size={15} color={colors.danger} />
+                  <Text style={styles.removePhotoText}>Remove</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : null}
 
           {editing.name ? (
             <View style={styles.inlineEditForm}>
@@ -222,7 +324,7 @@ export function ProfileScreen() {
               <Ionicons name="sparkles-outline" size={16} color={colors.primary} />
               <Text style={styles.fieldCaption}>Motto</Text>
             </View>
-            {!editing.bio ? (
+            {isAuthenticated && !editing.bio ? (
               <Pressable style={styles.editBtn} onPress={() => startSectionEdit('bio')}>
                 <Ionicons name="create-outline" size={15} color={colors.primary} />
                 <Text style={styles.editBtnText}>Edit</Text>
@@ -258,7 +360,10 @@ export function ProfileScreen() {
             </View>
           ) : (
             <Text style={styles.bio}>
-              {profile?.bio || 'Add a bio or personal motto to introduce yourself.'}
+              {profile?.bio ||
+                (isAuthenticated
+                  ? 'Add a bio or personal motto to introduce yourself.'
+                  : 'No motto added yet.')}
             </Text>
           )}
         </View>
@@ -268,6 +373,7 @@ export function ProfileScreen() {
         title="Address"
         icon="location-outline"
         items={draft.addresses}
+        canEdit={isAuthenticated}
         isEditing={editing.addresses}
         saving={saving}
         labelPlaceholder="Label (e.g. Home, Present, Office)"
@@ -286,6 +392,7 @@ export function ProfileScreen() {
         title="Educational Info"
         icon="school-outline"
         items={draft.education}
+        canEdit={isAuthenticated}
         isEditing={editing.education}
         saving={saving}
         labelPlaceholder="Label (e.g. Degree, Institution)"

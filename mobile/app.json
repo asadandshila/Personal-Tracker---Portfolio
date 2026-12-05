@@ -2,7 +2,7 @@
   "expo": {
     "name": "Personal Tracker & Portfolio",
     "slug": "personal-tracker-portfolio",
-    "version": "1.0.1",
+    "version": "1.2.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -21,7 +21,13 @@
     },
     "plugins": [
       "./plugins/withAndroidAbiSplits",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Personal Tracker to select a profile picture."
+        }
+      ]
     ],
     "web": {
       "favicon": "./assets/favicon.png"

@@ -1,7 +1,8 @@
-import { GraduationCap, MapPin, Pencil, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Camera, GraduationCap, MapPin, Pencil, Sparkles, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { FormField } from '../../../shared/components/FormField';
 import { LoadingView } from '../../../shared/components/LoadingView';
+import { useAuth } from '../../auth/hooks/useAuth';
 import { useProfile } from '../hooks/useProfile';
 import { DynamicFieldList } from './DynamicFieldList';
 import './ProfileScreen.scss';
@@ -10,8 +11,48 @@ function createTempId(prefix) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
+function readFileAsCompressedDataUrl(file, maxSide = 720) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read selected image file.'));
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const img = new Image();
+      img.onerror = () => resolve(dataUrl);
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function ProfileScreen() {
-  const { profile, loading, saving, error, updateProfile } = useProfile();
+  const { isAuthenticated } = useAuth();
+  const {
+    profile,
+    loading,
+    saving,
+    uploadingAvatar,
+    error,
+    updateProfile,
+    uploadAvatar,
+    removeAvatar,
+  } = useProfile();
+  const fileInputRef = useRef(null);
   const [editing, setEditing] = useState({
     name: false,
     bio: false,
@@ -25,6 +66,12 @@ export function ProfileScreen() {
     addresses: [],
     education: [],
   });
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setEditing({ name: false, bio: false, addresses: false, education: false });
+    }
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (!profile) return;
@@ -45,6 +92,7 @@ export function ProfileScreen() {
   }
 
   function startSectionEdit(sectionKey) {
+    if (!isAuthenticated) return;
     setValidationError('');
     setEditing((prev) => ({ ...prev, [sectionKey]: true }));
   }
@@ -140,6 +188,30 @@ export function ProfileScreen() {
     }
   }
 
+  async function handleAvatarChange(event) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setValidationError('');
+    try {
+      const dataUrl = await readFileAsCompressedDataUrl(file);
+      await uploadAvatar(dataUrl);
+    } catch (err) {
+      setValidationError(err.message || 'Could not upload profile photo.');
+    }
+  }
+
+  async function handleAvatarRemove() {
+    if (!window.confirm('Remove profile picture?')) return;
+    setValidationError('');
+    try {
+      await removeAvatar();
+    } catch (err) {
+      setValidationError(err.message || 'Could not remove profile photo.');
+    }
+  }
+
   const displayName = editing.name ? draft.name : profile?.name || '';
   const initials = (displayName || 'U')
     .split(/\s+/)
@@ -156,19 +228,65 @@ export function ProfileScreen() {
         <section data-section="name">
           <header>
             <div data-identity>
-              <span data-avatar>{initials || 'U'}</span>
+              {profile?.avatarUrl ? (
+                <img
+                  src={profile.avatarUrl}
+                  alt={profile?.name || 'Profile'}
+                  data-avatar
+                />
+              ) : (
+                <span data-avatar>{initials || 'U'}</span>
+              )}
               <div>
                 <small>Name</small>
                 <h2>{profile?.name || 'Your Name'}</h2>
               </div>
             </div>
-            {!editing.name ? (
+            {isAuthenticated && !editing.name ? (
               <button type="button" data-action="edit" onClick={() => startSectionEdit('name')}>
                 <Pencil size={14} />
                 <span>Edit</span>
               </button>
             ) : null}
           </header>
+
+          {isAuthenticated ? (
+            <div data-photo-controls>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={handleAvatarChange}
+              />
+              <button
+                type="button"
+                data-action="upload-photo"
+                disabled={uploadingAvatar}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Camera size={14} />
+                <span>
+                  {uploadingAvatar
+                    ? 'Uploading...'
+                    : profile?.avatarUrl
+                      ? 'Change Photo'
+                      : 'Upload Photo'}
+                </span>
+              </button>
+              {profile?.avatarUrl ? (
+                <button
+                  type="button"
+                  data-action="remove-photo"
+                  disabled={uploadingAvatar}
+                  onClick={handleAvatarRemove}
+                >
+                  <Trash2 size={14} />
+                  <span>Remove</span>
+                </button>
+              ) : null}
+            </div>
+          ) : null}
 
           {editing.name ? (
             <div data-form>
@@ -206,7 +324,7 @@ export function ProfileScreen() {
               <Sparkles size={15} />
               <span>Motto</span>
             </small>
-            {!editing.bio ? (
+            {isAuthenticated && !editing.bio ? (
               <button type="button" data-action="edit" onClick={() => startSectionEdit('bio')}>
                 <Pencil size={14} />
                 <span>Edit</span>
@@ -243,7 +361,12 @@ export function ProfileScreen() {
               </footer>
             </div>
           ) : (
-            <p>{profile?.bio || 'Add a bio or personal motto to introduce yourself.'}</p>
+            <p>
+              {profile?.bio ||
+                (isAuthenticated
+                  ? 'Add a bio or personal motto to introduce yourself.'
+                  : 'No motto added yet.')}
+            </p>
           )}
         </section>
       </article>
@@ -252,6 +375,7 @@ export function ProfileScreen() {
         title="Address"
         icon={<MapPin size={18} />}
         items={draft.addresses}
+        canEdit={isAuthenticated}
         isEditing={editing.addresses}
         saving={saving}
         labelPlaceholder="Label (e.g. Home, Present, Office)"
@@ -270,6 +394,7 @@ export function ProfileScreen() {
         title="Educational Info"
         icon={<GraduationCap size={18} />}
         items={draft.education}
+        canEdit={isAuthenticated}
         isEditing={editing.education}
         saving={saving}
         labelPlaceholder="Label (e.g. Degree, Institution)"

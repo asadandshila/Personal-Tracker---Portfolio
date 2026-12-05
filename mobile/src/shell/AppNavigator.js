@@ -11,19 +11,46 @@ import { LoadingView } from '../shared/components/LoadingView';
 import { styles } from './AppNavigator.styles';
 import { colors } from './theme';
 
-function AuthenticatedNavigator({ logout }) {
+function WorkspaceNavigator() {
+  const { isBootstrapping, isAuthenticated, logout } = useAuth();
   const { profile } = useProfile();
-  const [activePage, setActivePage] = useState('tracker');
+  const [activePage, setActivePage] = useState('profile');
+  const [showLogin, setShowLogin] = useState(false);
+
+  if (isBootstrapping) {
+    return <LoadingView message="Restoring session..." />;
+  }
+
+  if (!isAuthenticated && showLogin) {
+    return (
+      <LoginScreen
+        onBack={() => setShowLogin(false)}
+        onSuccess={() => {
+          setShowLogin(false);
+          setActivePage('tracker');
+        }}
+      />
+    );
+  }
 
   function handleLogout() {
-    Alert.alert('Lock Workspace', 'Sign out and return to password screen?', [
+    Alert.alert('Lock Workspace', 'Sign out and return to public profile?', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Sign Out', style: 'destructive', onPress: logout },
+      {
+        text: 'Sign Out',
+        style: 'destructive',
+        onPress: () => {
+          logout();
+          setShowLogin(false);
+          setActivePage('profile');
+        },
+      },
     ]);
   }
 
+  const currentPage = isAuthenticated ? activePage : 'profile';
   const headerTitle =
-    activePage === 'profile'
+    currentPage === 'profile'
       ? profile?.name?.trim() || 'Personal Profile'
       : 'Personal Tracker';
 
@@ -33,73 +60,76 @@ function AuthenticatedNavigator({ logout }) {
         <Text style={styles.headerTitle} numberOfLines={1}>
           {headerTitle}
         </Text>
-        <Pressable style={styles.logoutBtn} onPress={handleLogout} hitSlop={8}>
-          <Ionicons name="log-out-outline" size={18} color={colors.textSecondary} />
-          <Text style={styles.logoutText}>Lock</Text>
-        </Pressable>
+        {isAuthenticated ? (
+          <Pressable style={styles.logoutBtn} onPress={handleLogout} hitSlop={8}>
+            <Ionicons name="log-out-outline" size={18} color={colors.textSecondary} />
+            <Text style={styles.logoutText}>Lock</Text>
+          </Pressable>
+        ) : (
+          <Pressable
+            style={styles.trackNowBtn}
+            onPress={() => setShowLogin(true)}
+            hitSlop={8}
+          >
+            <Ionicons name="log-in-outline" size={16} color="#FFFFFF" />
+            <Text style={styles.trackNowText}>Track Now</Text>
+          </Pressable>
+        )}
       </View>
 
       <View style={styles.body}>
-        {activePage === 'profile' ? <ProfileScreen /> : <TrackerScreen />}
+        {currentPage === 'tracker' ? <TrackerScreen /> : <ProfileScreen />}
       </View>
 
-      <View style={styles.bottomBar}>
-        <Pressable
-          style={styles.navItem}
-          onPress={() => setActivePage('profile')}
-        >
-          <Ionicons
-            name={activePage === 'profile' ? 'person' : 'person-outline'}
-            size={22}
-            color={activePage === 'profile' ? colors.primary : colors.textSecondary}
-          />
-          <Text
-            style={[
-              styles.navLabel,
-              activePage === 'profile' && styles.navLabelActive,
-            ]}
+      {isAuthenticated ? (
+        <View style={styles.bottomBar}>
+          <Pressable
+            style={styles.navItem}
+            onPress={() => setActivePage('profile')}
           >
-            Profile
-          </Text>
-        </Pressable>
+            <Ionicons
+              name={currentPage === 'profile' ? 'person' : 'person-outline'}
+              size={22}
+              color={currentPage === 'profile' ? colors.primary : colors.textSecondary}
+            />
+            <Text
+              style={[
+                styles.navLabel,
+                currentPage === 'profile' && styles.navLabelActive,
+              ]}
+            >
+              Profile
+            </Text>
+          </Pressable>
 
-        <Pressable
-          style={styles.navItem}
-          onPress={() => setActivePage('tracker')}
-        >
-          <Ionicons
-            name={activePage === 'tracker' ? 'apps' : 'apps-outline'}
-            size={22}
-            color={activePage === 'tracker' ? colors.primary : colors.textSecondary}
-          />
-          <Text
-            style={[
-              styles.navLabel,
-              activePage === 'tracker' && styles.navLabelActive,
-            ]}
+          <Pressable
+            style={styles.navItem}
+            onPress={() => setActivePage('tracker')}
           >
-            Tracker
-          </Text>
-        </Pressable>
-      </View>
+            <Ionicons
+              name={currentPage === 'tracker' ? 'apps' : 'apps-outline'}
+              size={22}
+              color={currentPage === 'tracker' ? colors.primary : colors.textSecondary}
+            />
+            <Text
+              style={[
+                styles.navLabel,
+                currentPage === 'tracker' && styles.navLabelActive,
+              ]}
+            >
+              Tracker
+            </Text>
+          </Pressable>
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }
 
 export function AppNavigator() {
-  const { isBootstrapping, isAuthenticated, logout } = useAuth();
-
-  if (isBootstrapping) {
-    return <LoadingView message="Restoring session..." />;
-  }
-
-  if (!isAuthenticated) {
-    return <LoginScreen />;
-  }
-
   return (
     <ProfileProvider>
-      <AuthenticatedNavigator logout={logout} />
+      <WorkspaceNavigator />
     </ProfileProvider>
   );
 }

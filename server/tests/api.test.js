@@ -4,6 +4,10 @@ import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import { createApp } from '../src/app.js';
 import { verifyEnvPassword } from '../src/features/auth/auth.service.js';
+import {
+  buildCloudinarySignature,
+  parseCloudinaryUrl,
+} from '../src/shared/services/cloudinaryService.js';
 import { FinanceTransaction } from '../src/features/finance/finance.model.js';
 import { Habit } from '../src/features/habits/habit.model.js';
 import { Profile } from '../src/features/profile/profile.model.js';
@@ -135,6 +139,10 @@ before(async () => {
     Habit: createSchemaBackedModel(Habit),
     FinanceTransaction: createSchemaBackedModel(FinanceTransaction),
     Task: createSchemaBackedModel(Task),
+    uploadAvatar: async (imageDataUri) => {
+      assert.ok(imageDataUri.startsWith('data:image/'));
+      return 'https://res.cloudinary.com/dzhdjp4vm/image/upload/v1/personal-tracker/profile/owner-avatar.jpg';
+    },
   };
 
   const { app } = createApp(env, models);
@@ -206,9 +214,19 @@ test('health endpoint is accessible without auth', async () => {
   assert.equal(res.data.status, 'ok');
 });
 
-test('protected routes reject missing token', async () => {
-  const res = await apiFetch('/api/profile');
-  assert.equal(res.status, 401);
+test('public profile is readable without auth while write and tracker routes reject missing token', async () => {
+  const publicProfile = await apiFetch('/api/profile');
+  assert.equal(publicProfile.status, 200);
+  assert.ok(publicProfile.data.profile);
+
+  const profileWrite = await apiFetch('/api/profile', {
+    method: 'PUT',
+    body: JSON.stringify({ name: 'Unauthorized' }),
+  });
+  assert.equal(profileWrite.status, 401);
+
+  const habits = await apiFetch('/api/habits');
+  assert.equal(habits.status, 401);
 });
 
 test('login rejects wrong password and succeeds with ENV password', async () => {
@@ -254,6 +272,7 @@ test('profile supports name, bio, dynamic addresses and educational info', async
   assert.deepEqual(initial.data.profile, {
     name: '',
     bio: '',
+    avatarUrl: '',
     addresses: [],
     education: [],
   });
@@ -399,4 +418,46 @@ test('CORS allows web.asad.suyena.com and blocks unauthorized origins', async ()
   });
   assert.equal(blocked.status, 403);
   assert.equal(blocked.headers.get('access-control-allow-origin'), null);
+});
+
+test('Cloudinary parser, signature, and profile avatar upload/delete work cleanly', async () => {
+  const creds = parseCloudinaryUrl('cloudinary://123456:mysecret@mycloud');
+  assert.deepEqual(creds, {
+    cloudName: 'mycloud',
+    apiKey: '123456',
+    apiSecret: 'mysecret',
+  });
+  assert.equal(buildCloudinarySignature({ timestamp: 1700000000, folder: 'p' }, 'sec').length, 40);
+
+  const unauthUpload = await fetch(`${baseUrl}/api/profile/avatar`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ image: 'data:image/png;base64,iVBORw0KGgo=' }),
+  });
+  assert.equal(unauthUpload.status, 401);
+
+  const badUpload = await apiFetch('/api/profile/avatar', {
+    method: 'POST',
+    body: JSON.stringify({ image: 'not-a-data-uri' }),
+  });
+  assert.equal(badUpload.status, 400);
+
+  const okUpload = await apiFetch('/api/profile/avatar', {
+    method: 'POST',
+    body: JSON.stringify({ image: 'data:image/png;base64,iVBORw0KGgo=' }),
+  });
+  assert.equal(okUpload.status, 200);
+  assert.ok(okUpload.data.avatarUrl.startsWith('https://res.cloudinary.com/dzhdjp4vm/'));
+  assert.equal(okUpload.data.profile.avatarUrl, okUpload.data.avatarUrl);
+
+  const savedWithoutAvatar = await apiFetch('/api/profile', {
+    method: 'PUT',
+    body: JSON.stringify({ name: 'Asaduzzaman Updated', bio: 'Still has avatar' }),
+  });
+  assert.equal(savedWithoutAvatar.status, 200);
+  assert.equal(savedWithoutAvatar.data.profile.avatarUrl, okUpload.data.avatarUrl);
+
+  const cleared = await apiFetch('/api/profile/avatar', { method: 'DELETE' });
+  assert.equal(cleared.status, 200);
+  assert.equal(cleared.data.profile.avatarUrl, '');
 });

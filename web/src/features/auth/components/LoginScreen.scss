@@ -84,5 +84,23 @@
       font-size: 16px;
       margin-top: $space-xs;
     }
+
+    button[data-back] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      padding: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: $color-text-secondary;
+      cursor: pointer;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
   }
 }

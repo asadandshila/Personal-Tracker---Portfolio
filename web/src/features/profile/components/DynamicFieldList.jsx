@@ -5,6 +5,7 @@ export function DynamicFieldList({
   title,
   icon,
   items,
+  canEdit = true,
   isEditing,
   saving = false,
   labelPlaceholder = 'Label (e.g. Home)',
@@ -23,17 +24,19 @@ export function DynamicFieldList({
           {icon}
           <span>{title}</span>
         </h3>
-        {isEditing ? (
-          <button type="button" data-action="add" onClick={onAddItem} disabled={saving}>
-            <Plus size={15} />
-            <span>Add Field</span>
-          </button>
-        ) : (
-          <button type="button" data-action="edit" onClick={onStartEdit}>
-            <Pencil size={14} />
-            <span>Edit</span>
-          </button>
-        )}
+        {canEdit ? (
+          isEditing ? (
+            <button type="button" data-action="add" onClick={onAddItem} disabled={saving}>
+              <Plus size={15} />
+              <span>Add Field</span>
+            </button>
+          ) : (
+            <button type="button" data-action="edit" onClick={onStartEdit}>
+              <Pencil size={14} />
+              <span>Edit</span>
+            </button>
+          )
+        ) : null}
       </header>
 
       {items.length === 0 ? (
