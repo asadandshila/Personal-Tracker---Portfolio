@@ -2,7 +2,7 @@
   "expo": {
     "name": "Personal Tracker & Portfolio",
     "slug": "personal-tracker-portfolio",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -11,9 +11,9 @@
     },
     "android": {
       "package": "com.personaltracker.app",
-      "versionCode": 1,
+      "versionCode": 10001,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F4F6FA",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
