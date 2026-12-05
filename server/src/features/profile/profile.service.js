@@ -1,19 +1,17 @@
 import { Profile } from './profile.model.js';
 
+const EMPTY_PROFILE = {
+  name: '',
+  bio: '',
+  addresses: [],
+  education: [],
+};
+
 export function createProfileService(ProfileModel = Profile) {
   return {
     async getProfile() {
-      let profile = await ProfileModel.findOne({ ownerKey: 'owner' });
-      if (!profile) {
-        profile = await ProfileModel.create({
-          ownerKey: 'owner',
-          name: 'Your Name',
-          bio: 'Building meaningful habits, finances, and daily momentum.',
-          addresses: [],
-          education: [],
-        });
-      }
-      return profile;
+      const profile = await ProfileModel.findOne({ ownerKey: 'owner' });
+      return profile || EMPTY_PROFILE;
     },
 
     async updateProfile(profilePayload) {

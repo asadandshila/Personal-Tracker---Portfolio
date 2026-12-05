@@ -34,7 +34,6 @@ const profileSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      default: 'Your Name',
     },
     bio: {
       type: String,

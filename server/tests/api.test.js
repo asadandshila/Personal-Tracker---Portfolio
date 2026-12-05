@@ -249,6 +249,15 @@ test('verifyEnvPassword supports both plaintext and bcrypt-hashed APP_PASSWORD',
 });
 
 test('profile supports name, bio, dynamic addresses and educational info', async () => {
+  const initial = await apiFetch('/api/profile');
+  assert.equal(initial.status, 200);
+  assert.deepEqual(initial.data.profile, {
+    name: '',
+    bio: '',
+    addresses: [],
+    education: [],
+  });
+
   const updated = await apiFetch('/api/profile', {
     method: 'PUT',
     body: JSON.stringify({
