@@ -1,0 +1,14 @@
+name: Expo Production Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build_android_production:
+    name: Build Production Android APK
+    type: build
+    params:
+      platform: android
+      profile: production

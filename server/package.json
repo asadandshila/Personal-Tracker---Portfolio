@@ -9,7 +9,7 @@
     "dev": "node --watch-path=src src/server.js",
     "test": "node --test tests/*.test.js",
     "build": "npm test",
-    "deploy": "npx --yes ezhst deploy --project project-7ea5d8b971 --app portfolio-app-11a49cc2",
+    "deploy": "rever deploy --project project-7ea5d8b971 --app portfolio-app-11a49cc2",
     "deploy:hosted": "npm test && npm run deploy",
     "build:local": "npm --prefix ../mobile run build:local",
     "build:expo": "npm --prefix ../mobile run build:expo",
