@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.expo/
+dist/
+build/
+
+# Environment
+.env
+*.env.local
+
+# Runtime data
+server/data/db.json
+
+# Android / Native
+mobile/android/
+mobile/ios/
+mobile/dist/
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db

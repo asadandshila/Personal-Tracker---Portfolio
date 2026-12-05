@@ -1,0 +1,30 @@
+{
+  "name": "mobile",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.1.1",
+    "expo-font": "~58.0.12",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "apk:build": "node scripts/build-apk.mjs",
+    "apk:all": "node scripts/build-apk.mjs --arch all --mode release",
+    "apk:arm64": "node scripts/build-apk.mjs --arch arm64-v8a --mode release",
+    "apk:armv7": "node scripts/build-apk.mjs --arch armeabi-v7a --mode release",
+    "apk:x86": "node scripts/build-apk.mjs --arch x86 --mode release",
+    "apk:x86_64": "node scripts/build-apk.mjs --arch x86_64 --mode release",
+    "apk:universal": "node scripts/build-apk.mjs --arch universal --mode release",
+    "test:apk-builder": "node --test tests/apk-builder.test.mjs"
+  },
+  "private": true
+}
