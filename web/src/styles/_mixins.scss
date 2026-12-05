@@ -1,0 +1,67 @@
+@use './tokens' as *;
+
+@mixin card($padding: $space-lg, $radius: $radius-md) {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  padding: $padding;
+}
+
+@mixin primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: $color-primary;
+  color: #ffffff;
+  border: none;
+  border-radius: $radius-sm;
+  padding: 8px $space-md;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: $color-primary-soft;
+  color: $color-primary;
+  border: none;
+  border-radius: $radius-full;
+  padding: 7px $space-md;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+
+@mixin icon-action($color: $color-text-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: $color;
+  padding: 4px;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-surface-muted;
+  }
+}

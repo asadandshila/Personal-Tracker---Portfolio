@@ -1,0 +1,61 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+@use '../../styles/tracker-shared' as *;
+
+.task-tracker {
+  @include tracker-view-base;
+
+  > section[data-top] {
+    @include card($space-lg, $radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-sm;
+
+    h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: $color-text-primary;
+    }
+
+    p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: $color-text-secondary;
+    }
+
+    button {
+      @include pill-button;
+    }
+  }
+
+  > ul li {
+    @include tracker-check-row;
+
+    > button[data-check] > div > div svg {
+      color: $color-primary;
+    }
+  }
+
+  div[data-presets] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+
+    button {
+      background-color: $color-surface-muted;
+      border: none;
+      border-radius: $radius-full;
+      padding: 6px $space-md;
+      font-size: 12px;
+      font-weight: 600;
+      color: $color-primary;
+      cursor: pointer;
+
+      &:hover {
+        background-color: $color-primary-soft;
+      }
+    }
+  }
+}

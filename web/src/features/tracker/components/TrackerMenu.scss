@@ -1,0 +1,32 @@
+@use '../../../styles/tokens' as *;
+
+.tracker-menu {
+  background-color: $color-surface;
+  padding: $space-md $space-lg;
+  border-bottom: 1px solid $color-border;
+
+  > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: $color-surface-muted;
+    border-radius: $radius-md;
+    padding: 4px;
+    gap: 4px;
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: $radius-sm;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: $color-text-secondary;
+      cursor: pointer;
+
+      &[data-active='true'] {
+        background-color: $color-primary;
+        color: #ffffff;
+      }
+    }
+  }
+}

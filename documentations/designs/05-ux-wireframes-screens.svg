@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <rect width="1200" height="700" fill="#F4F6FA"/>
+  <text x="600" y="42" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0F172A">UX/UI Wireframes — Identical Layout Across Android &amp; Web</text>
+  <text x="600" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">5 Core Views: ENV Password Login · Profile (Dynamic Fields) · Single-Page Tracker (Habit | Finance | Tasks)</text>
+
+  <!-- Screen 1: Login -->
+  <rect x="26" y="96" width="214" height="560" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="36" y="108" width="194" height="536" rx="16" fill="#F4F6FA"/>
+  <text x="133" y="136" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#1D4ED8">1. LOGIN SCREEN</text>
+  <circle cx="133" cy="215" r="28" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="133" y="220" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#1D4ED8">ASAD</text>
+  <text x="133" y="268" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Personal Tracker</text>
+  <text x="133" y="288" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">Private ENV Password</text>
+  <rect x="52" y="315" width="162" height="145" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="64" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Access Password</text>
+  <rect x="64" y="346" width="138" height="32" rx="6" fill="#F4F6FA" stroke="#CBD5E1"/>
+  <text x="74" y="366" font-family="Consolas, monospace" font-size="11" fill="#94A3B8">••••••••••</text>
+  <rect x="64" y="400" width="138" height="36" rx="8" fill="#1D4ED8"/>
+  <text x="133" y="422" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Unlock Workspace</text>
+
+  <!-- Screen 2: Profile -->
+  <rect x="260" y="96" width="214" height="560" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="270" y="108" width="194" height="536" rx="16" fill="#F4F6FA"/>
+  <rect x="270" y="108" width="194" height="38" rx="12" fill="#FFFFFF"/>
+  <text x="282" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F172A">Personal Profile</text>
+  <text x="448" y="131" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">Lock</text>
+  <rect x="282" y="158" width="170" height="115" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="308" cy="184" r="16" fill="#1D4ED8"/>
+  <text x="308" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#FFFFFF">AS</text>
+  <rect x="380" y="172" width="60" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="410" y="187" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">Edit Profile</text>
+  <text x="294" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0F172A">Name</text>
+  <text x="294" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">Bio / Motto text...</text>
+
+  <rect x="282" y="285" width="170" height="135" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="294" y="305" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Address (Dynamic)</text>
+  <rect x="294" y="316" width="146" height="42" rx="6" fill="#F4F6FA"/>
+  <text x="302" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">HOME</text>
+  <text x="302" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Dynamic Address Text</text>
+  <rect x="294" y="366" width="146" height="42" rx="6" fill="#F4F6FA"/>
+  <text x="302" y="381" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">OFFICE</text>
+  <text x="302" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Dynamic Address Text</text>
+
+  <rect x="282" y="432" width="170" height="110" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="294" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Educational Info</text>
+  <rect x="294" y="463" width="146" height="44" rx="6" fill="#F4F6FA"/>
+  <text x="302" y="478" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#1D4ED8">B.SC. CSE</text>
+  <text x="302" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#0F172A">Dynamic Education Text</text>
+  <rect x="270" y="608" width="194" height="36" rx="10" fill="#FFFFFF"/>
+  <text x="318" y="630" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8">Profile</text>
+  <text x="415" y="630" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">Tracker</text>
+
+  <!-- Screen 3: Tracker - Habit -->
+  <rect x="494" y="96" width="214" height="560" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="504" y="108" width="194" height="536" rx="16" fill="#F4F6FA"/>
+  <rect x="504" y="108" width="194" height="38" rx="12" fill="#FFFFFF"/>
+  <text x="516" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F172A">Personal Tracker</text>
+  <rect x="514" y="152" width="174" height="28" rx="8" fill="#EEF2F8"/>
+  <rect x="517" y="155" width="55" height="22" rx="6" fill="#1D4ED8"/>
+  <text x="544" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Habit</text>
+  <text x="601" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Finance</text>
+  <text x="658" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Tasks</text>
+
+  <rect x="516" y="192" width="170" height="70" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="526" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Daily Check-in</text>
+  <text x="526" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">1 of 2 completed (50%)</text>
+  <rect x="526" y="240" width="150" height="8" rx="4" fill="#EEF2F8"/>
+  <rect x="526" y="240" width="75" height="8" rx="4" fill="#15803D"/>
+
+  <rect x="516" y="276" width="170" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="526" y="294" width="14" height="14" rx="3" fill="#15803D"/>
+  <text x="548" y="299" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Morning Walk</text>
+  <text x="548" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#15803D">07:00 · Checked</text>
+
+  <rect x="516" y="344" width="170" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="526" y="362" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="548" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Deep Work Block</text>
+  <text x="548" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">09:30 · Unchecked</text>
+  <rect x="504" y="608" width="194" height="36" rx="10" fill="#FFFFFF"/>
+  <text x="552" y="630" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">Profile</text>
+  <text x="649" y="630" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8">Tracker</text>
+
+  <!-- Screen 4: Tracker - Finance -->
+  <rect x="728" y="96" width="214" height="560" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="738" y="108" width="194" height="536" rx="16" fill="#F4F6FA"/>
+  <rect x="738" y="108" width="194" height="38" rx="12" fill="#FFFFFF"/>
+  <text x="750" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F172A">Personal Tracker</text>
+  <rect x="748" y="152" width="174" height="28" rx="8" fill="#EEF2F8"/>
+  <rect x="807" y="155" width="56" height="22" rx="6" fill="#1D4ED8"/>
+  <text x="778" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Habit</text>
+  <text x="835" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Finance</text>
+  <text x="892" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Tasks</text>
+
+  <rect x="750" y="192" width="81" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="758" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">Total In</text>
+  <text x="758" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#15803D">+500.00</text>
+  <rect x="839" y="192" width="81" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="847" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">Total Out</text>
+  <text x="847" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#DC2626">-45.00</text>
+
+  <rect x="750" y="250" width="81" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="758" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">Cashflow</text>
+  <text x="758" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F172A">+455.00</text>
+  <rect x="839" y="250" width="81" height="50" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="847" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">Profit / Loss</text>
+  <text x="847" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#15803D">+455.00</text>
+
+  <rect x="750" y="314" width="170" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="760" y="324" width="24" height="16" rx="8" fill="#DCFCE7"/>
+  <text x="772" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" font-weight="800" fill="#15803D">IN</text>
+  <text x="792" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Client Project</text>
+  <text x="760" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#0F172A">500.00</text>
+  <text x="910" y="370" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#15803D">+450.00</text>
+
+  <!-- Screen 5: Tracker - Tasks -->
+  <rect x="962" y="96" width="214" height="560" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="972" y="108" width="194" height="536" rx="16" fill="#F4F6FA"/>
+  <rect x="972" y="108" width="194" height="38" rx="12" fill="#FFFFFF"/>
+  <text x="984" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F172A">Personal Tracker</text>
+  <rect x="982" y="152" width="174" height="28" rx="8" fill="#EEF2F8"/>
+  <rect x="1098" y="155" width="55" height="22" rx="6" fill="#1D4ED8"/>
+  <text x="1012" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Habit</text>
+  <text x="1069" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">Finance</text>
+  <text x="1125" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Tasks</text>
+
+  <rect x="984" y="192" width="170" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="994" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Scheduled Tasks</text>
+  <text x="994" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#475569">Sorted: Earliest First</text>
+
+  <rect x="984" y="262" width="170" height="60" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="994" y="280" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="1016" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Submit Report</text>
+  <text x="1016" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1D4ED8">Dec 5, 2026 · 14:00</text>
+
+  <rect x="984" y="332" width="170" height="60" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="994" y="350" width="14" height="14" rx="3" fill="#15803D"/>
+  <text x="1016" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Team Sync</text>
+  <text x="1016" y="373" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1D4ED8">Dec 6, 2026 · 10:30</text>
+</svg>

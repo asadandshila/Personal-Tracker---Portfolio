@@ -1,0 +1,128 @@
+@use '../../../styles/tokens' as *;
+@use '../../../styles/mixins' as *;
+
+@mixin tracker-view-base {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-lg;
+  padding-bottom: 36px;
+
+  > div[data-action-row] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: $color-text-primary;
+    }
+
+    button {
+      @include primary-button;
+    }
+  }
+
+  > p[data-error] {
+    margin: 0;
+    color: $color-danger;
+    font-size: 13px;
+  }
+
+  > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  label[data-switch] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text-primary;
+    padding: $space-xs 0;
+    cursor: pointer;
+
+    input[type='checkbox'] {
+      width: 18px;
+      height: 18px;
+      accent-color: $color-primary;
+    }
+  }
+}
+
+@mixin tracker-check-row {
+  @include card($space-md, $radius-md);
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+
+  > button[data-check] {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+
+    > span[data-icon] {
+      display: inline-flex;
+      color: $color-text-muted;
+
+      &[data-checked='true'] {
+        color: $color-success;
+      }
+    }
+
+    > div {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      strong {
+        font-size: 15px;
+        font-weight: 600;
+        color: $color-text-primary;
+
+        &[data-checked='true'] {
+          text-decoration: line-through;
+          color: $color-text-muted;
+        }
+      }
+
+      > div {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: $color-text-secondary;
+      }
+    }
+  }
+
+  > div[data-actions] {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+
+    button {
+      @include icon-action($color-text-secondary);
+
+      &[data-delete] {
+        color: $color-danger;
+      }
+    }
+  }
+}

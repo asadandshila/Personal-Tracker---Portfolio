@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600">
+  <rect width="1100" height="600" fill="#F4F6FA"/>
+  <text x="550" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0F172A">System Architecture — Personal Profile &amp; Tracker</text>
+  <text x="550" y="72" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Multi-Platform Clients (Android + Web) Communicating with Hosted Express + Mongoose API</text>
+
+  <!-- Clients Column -->
+  <rect x="48" y="110" width="290" height="190" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="48" y="110" width="290" height="42" rx="14" fill="#1D4ED8"/>
+  <rect x="48" y="138" width="290" height="14" fill="#1D4ED8"/>
+  <text x="193" y="137" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">React Native Android App (mobile/)</text>
+  <text x="68" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0F172A">• Expo SDK 58 + React 19 (JS)</text>
+  <text x="68" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0F172A">• AsyncStorage JWT Token Persistence</text>
+  <text x="68" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0F172A">• Multi-ABI APKs (arm64, armv7, x86, x86_64)</text>
+  <text x="68" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">• Shared UX: Profile + Single-Page Tracker</text>
+  <rect x="68" y="266" width="250" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="193" y="281" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#1E3A8A">API_BASE_URL: https://api.asad.suyena.com</text>
+
+  <rect x="48" y="340" width="290" height="190" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="48" y="340" width="290" height="42" rx="14" fill="#1E3A8A"/>
+  <rect x="48" y="368" width="290" height="14" fill="#1E3A8A"/>
+  <text x="193" y="367" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">React + Vite + SCSS Web App (web/)</text>
+  <text x="68" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0F172A">• Vite 6 + React 19 + Modular SCSS</text>
+  <text x="68" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0F172A">• Semantic Root Classes (Zero Utility Bloat)</text>
+  <text x="68" y="456" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#0F172A">• LocalStorage JWT Token Persistence</text>
+  <text x="68" y="480" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">• Identical Android Card/Tab Layout</text>
+  <rect x="60" y="496" width="266" height="22" rx="6" fill="#DBEAFE"/>
+  <text x="193" y="511" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E3A8A">VITE_API_BASE_URL (api.asad.suyena.com)</text>
+
+  <!-- Arrows Client -> API -->
+  <line x1="338" y1="205" x2="420" y2="295" stroke="#1D4ED8" stroke-width="3"/>
+  <polygon points="424,300 411,295 419,286" fill="#1D4ED8"/>
+  <line x1="338" y1="435" x2="420" y2="345" stroke="#1E3A8A" stroke-width="3"/>
+  <polygon points="424,340 419,354 411,345" fill="#1E3A8A"/>
+  <rect x="330" y="305" width="98" height="26" rx="13" fill="#EEF2F8" stroke="#94A3B8"/>
+  <text x="379" y="322" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#0F172A">HTTPS + JWT</text>
+
+  <!-- Express API Box -->
+  <rect x="428" y="110" width="330" height="420" rx="16" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.5"/>
+  <rect x="428" y="110" width="330" height="46" rx="16" fill="#0F172A"/>
+  <rect x="428" y="140" width="330" height="16" fill="#0F172A"/>
+  <text x="593" y="139" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Express 4 API Server (server/)</text>
+
+  <rect x="448" y="172" width="290" height="54" rx="10" fill="#EEF2F8" stroke="#CBD5E1"/>
+  <text x="593" y="194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1D4ED8">Middleware Pipeline</text>
+  <text x="593" y="214" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#475569">cors() → express.json() → requireAuth → errorHandler</text>
+
+  <rect x="448" y="240" width="290" height="48" rx="10" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="464" y="261" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#92400E">/api/auth — ENV Password Auth</text>
+  <text x="464" y="279" font-family="Consolas, monospace" font-size="11" fill="#78350F">bcryptjs (compare) + jsonwebtoken (7d JWT)</text>
+
+  <rect x="448" y="300" width="290" height="46" rx="10" fill="#DCFCE7" stroke="#16A34A"/>
+  <text x="464" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#14532D">/api/profile — Profile Model</text>
+  <text x="464" y="337" font-family="Consolas, monospace" font-size="11" fill="#166534">name, bio, addresses[], education[]</text>
+
+  <rect x="448" y="358" width="290" height="46" rx="10" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="464" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">/api/habits — Habit Model</text>
+  <text x="464" y="395" font-family="Consolas, monospace" font-size="11" fill="#1D4ED8">taskName, time, checked, daily rollover</text>
+
+  <rect x="448" y="416" width="290" height="46" rx="10" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="464" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">/api/finance — FinanceTransaction Model</text>
+  <text x="464" y="453" font-family="Consolas, monospace" font-size="11" fill="#1D4ED8">purpose, amount, IN/OUT, profitLossAmount</text>
+
+  <rect x="448" y="474" width="290" height="42" rx="10" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="464" y="493" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">/api/tasks — Task Model</text>
+  <text x="464" y="509" font-family="Consolas, monospace" font-size="11" fill="#1D4ED8">name, checked, dateTime (indexed sort)</text>
+
+  <!-- Arrow API -> MongoDB -->
+  <line x1="758" y1="320" x2="826" y2="320" stroke="#15803D" stroke-width="3"/>
+  <polygon points="834,320 820,313 820,327" fill="#15803D"/>
+  <text x="795" y="308" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#15803D">Mongoose</text>
+
+  <!-- MongoDB Box -->
+  <rect x="838" y="195" width="218" height="250" rx="16" fill="#FFFFFF" stroke="#15803D" stroke-width="2.5"/>
+  <rect x="838" y="195" width="218" height="44" rx="16" fill="#15803D"/>
+  <rect x="838" y="224" width="218" height="15" fill="#15803D"/>
+  <text x="947" y="223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">MongoDB Database</text>
+  <text x="858" y="266" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">Collections:</text>
+  <text x="858" y="292" font-family="Consolas, monospace" font-size="12" fill="#166534">• profiles</text>
+  <text x="858" y="316" font-family="Consolas, monospace" font-size="12" fill="#166534">• habits</text>
+  <text x="858" y="340" font-family="Consolas, monospace" font-size="12" fill="#166534">• financetransactions</text>
+  <text x="858" y="364" font-family="Consolas, monospace" font-size="12" fill="#166534">• tasks</text>
+  <rect x="856" y="388" width="182" height="40" rx="8" fill="#DCFCE7"/>
+  <text x="947" y="405" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#14532D">defaultSchemaOptions</text>
+  <text x="947" y="421" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#166534">_id → id + timestamps</text>
+
+  <text x="550" y="572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Hosted API: Reverhost (https://api.asad.suyena.com) · Root Runner: H:\Personal Tracker &amp; Portfolio\package.json</text>
+</svg>

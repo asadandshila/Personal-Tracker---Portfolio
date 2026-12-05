@@ -1,0 +1,88 @@
+@use '../../../styles/tokens' as *;
+@use '../../../styles/mixins' as *;
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-xl;
+
+  > div {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: $space-xl;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    figure {
+      margin: 0 0 $space-md;
+      width: 72px;
+      height: 72px;
+      border-radius: $radius-full;
+      background-color: $color-surface;
+      border: 1px solid $color-border;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      color: $color-text-primary;
+    }
+
+    p {
+      margin: $space-xs 0 0;
+      font-size: 14px;
+      color: $color-text-secondary;
+      line-height: 1.45;
+    }
+  }
+
+  form {
+    @include card($space-lg, $radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+
+    button[data-eye] {
+      @include icon-action($color-text-secondary);
+    }
+
+    aside {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+      background-color: $color-danger-soft;
+      border-radius: $radius-sm;
+      padding: $space-sm;
+      font-size: 13px;
+      color: $color-danger;
+    }
+
+    button[type='submit'] {
+      @include primary-button;
+      padding: 14px;
+      font-size: 16px;
+      margin-top: $space-xs;
+    }
+  }
+}

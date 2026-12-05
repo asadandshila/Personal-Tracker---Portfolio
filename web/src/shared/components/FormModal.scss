@@ -1,0 +1,93 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.form-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+
+  @media (min-width: 560px) {
+    align-items: center;
+    padding: $space-lg;
+  }
+
+  > form {
+    width: 100%;
+    max-width: $shell-max-width;
+    max-height: 88vh;
+    background-color: $color-surface;
+    border-radius: $radius-lg $radius-lg 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    @media (min-width: 560px) {
+      border-radius: $radius-lg;
+    }
+
+    > header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: $space-md $space-lg;
+      border-bottom: 1px solid $color-border;
+
+      h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        color: $color-text-primary;
+      }
+
+      button {
+        background: transparent;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        color: $color-text-secondary;
+        cursor: pointer;
+      }
+    }
+
+    > section {
+      padding: $space-md $space-lg;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: $space-md;
+    }
+
+    > footer {
+      display: flex;
+      gap: $space-md;
+      padding: $space-md $space-lg $space-lg;
+      border-top: 1px solid $color-border;
+
+      button {
+        flex: 1;
+        padding: 12px;
+        border-radius: $radius-sm;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      button[type='button'] {
+        background-color: $color-surface;
+        border: 1px solid $color-border;
+        font-weight: 600;
+        color: $color-text-secondary;
+      }
+
+      button[type='submit'] {
+        @include primary-button;
+        padding: 12px;
+        font-size: 15px;
+      }
+    }
+  }
+}

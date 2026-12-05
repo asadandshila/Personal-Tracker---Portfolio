@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <rect width="1100" height="620" fill="#F4F6FA"/>
+  <text x="550" y="44" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0F172A">UX/UI Design Guidelines &amp; Token System</text>
+  <text x="550" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Shared Color Palette, Typography Scale, Spacing &amp; Radius Tokens (Android theme.js &amp; Web _tokens.scss)</text>
+
+  <!-- Color Swatches -->
+  <rect x="40" y="98" width="1020" height="240" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0F172A">1. Semantic Color Tokens</text>
+
+  <!-- Row 1 Swatches -->
+  <rect x="64" y="150" width="150" height="72" rx="10" fill="#F4F6FA" stroke="#CBD5E1"/>
+  <text x="74" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Background</text>
+  <text x="74" y="214" font-family="Consolas, monospace" font-size="11" fill="#475569">#F4F6FA</text>
+
+  <rect x="228" y="150" width="150" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="238" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Surface</text>
+  <text x="238" y="214" font-family="Consolas, monospace" font-size="11" fill="#475569">#FFFFFF</text>
+
+  <rect x="392" y="150" width="150" height="72" rx="10" fill="#1D4ED8"/>
+  <text x="402" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Primary</text>
+  <text x="402" y="214" font-family="Consolas, monospace" font-size="11" fill="#DBEAFE">#1D4ED8</text>
+
+  <rect x="556" y="150" width="150" height="72" rx="10" fill="#DBEAFE"/>
+  <text x="566" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Primary Soft</text>
+  <text x="566" y="214" font-family="Consolas, monospace" font-size="11" fill="#1D4ED8">#DBEAFE</text>
+
+  <rect x="720" y="150" width="150" height="72" rx="10" fill="#15803D"/>
+  <text x="730" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Success / IN</text>
+  <text x="730" y="214" font-family="Consolas, monospace" font-size="11" fill="#DCFCE7">#15803D</text>
+
+  <rect x="884" y="150" width="150" height="72" rx="10" fill="#DC2626"/>
+  <text x="894" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Danger / OUT</text>
+  <text x="894" y="214" font-family="Consolas, monospace" font-size="11" fill="#FEE2E2">#DC2626</text>
+
+  <!-- Row 2 Swatches -->
+  <rect x="64" y="238" width="150" height="72" rx="10" fill="#0F172A"/>
+  <text x="74" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Text Primary</text>
+  <text x="74" y="302" font-family="Consolas, monospace" font-size="11" fill="#CBD5E1">#0F172A</text>
+
+  <rect x="228" y="238" width="150" height="72" rx="10" fill="#475569"/>
+  <text x="238" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Text Secondary</text>
+  <text x="238" y="302" font-family="Consolas, monospace" font-size="11" fill="#E2E8F0">#475569</text>
+
+  <rect x="392" y="238" width="150" height="72" rx="10" fill="#94A3B8"/>
+  <text x="402" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Text Muted</text>
+  <text x="402" y="302" font-family="Consolas, monospace" font-size="11" fill="#F8FAFC">#94A3B8</text>
+
+  <rect x="556" y="238" width="150" height="72" rx="10" fill="#E2E8F0" stroke="#CBD5E1"/>
+  <text x="566" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Border</text>
+  <text x="566" y="302" font-family="Consolas, monospace" font-size="11" fill="#475569">#E2E8F0</text>
+
+  <rect x="720" y="238" width="150" height="72" rx="10" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="730" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#15803D">Success Soft</text>
+  <text x="730" y="302" font-family="Consolas, monospace" font-size="11" fill="#166534">#DCFCE7</text>
+
+  <rect x="884" y="238" width="150" height="72" rx="10" fill="#FEE2E2" stroke="#FCA5A5"/>
+  <text x="894" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#DC2626">Danger Soft</text>
+  <text x="894" y="302" font-family="Consolas, monospace" font-size="11" fill="#991B1B">#FEE2E2</text>
+
+  <!-- Typography Scale -->
+  <rect x="40" y="356" width="500" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0F172A">2. Typography &amp; Hierarchy</text>
+  <text x="64" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0F172A">Display / Login Title (26px · 800)</text>
+  <text x="64" y="456" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" fill="#0F172A">Screen Header Title (19px · 800)</text>
+  <text x="64" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Section / Card Heading (16px · 700)</text>
+  <text x="64" y="514" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569">Body / Bio / Details Copy (14px · 400)</text>
+  <text x="64" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">METADATA / BADGE / FIELD LABEL (12px · 700)</text>
+  <text x="64" y="568" font-family="Consolas, monospace" font-size="11" fill="#64748B">System UI stack on Web · Native Roboto on Android</text>
+
+  <!-- Spacing & Radius -->
+  <rect x="560" y="356" width="500" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="584" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0F172A">3. Spacing (4px Grid) &amp; Border Radii</text>
+
+  <rect x="584" y="410" width="8" height="20" rx="2" fill="#1D4ED8"/>
+  <text x="604" y="424" font-family="Consolas, monospace" font-size="12" fill="#0F172A">xs = 4px   (tight icon/label gap)</text>
+
+  <rect x="584" y="438" width="16" height="20" rx="2" fill="#1D4ED8"/>
+  <text x="608" y="452" font-family="Consolas, monospace" font-size="12" fill="#0F172A">sm = 8px   (button/row gap, radius-sm)</text>
+
+  <rect x="584" y="466" width="24" height="20" rx="2" fill="#1D4ED8"/>
+  <text x="616" y="480" font-family="Consolas, monospace" font-size="12" fill="#0F172A">md = 12px  (card padding, radius-md)</text>
+
+  <rect x="584" y="494" width="32" height="20" rx="2" fill="#1D4ED8"/>
+  <text x="624" y="508" font-family="Consolas, monospace" font-size="12" fill="#0F172A">lg = 16px  (screen padding, radius-lg)</text>
+
+  <rect x="584" y="522" width="48" height="20" rx="2" fill="#1D4ED8"/>
+  <text x="640" y="536" font-family="Consolas, monospace" font-size="12" fill="#0F172A">xl = 24px  (hero &amp; empty state padding)</text>
+
+  <rect x="584" y="550" width="90" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="629" y="565" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#1D4ED8">full = 999px</text>
+  <text x="688" y="565" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Pills, Badges, Avatars &amp; Progress Bars</text>
+</svg>

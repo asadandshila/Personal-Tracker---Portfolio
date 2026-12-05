@@ -1,0 +1,29 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.empty-state {
+  @include card($space-xl, $radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: $space-sm;
+
+  svg {
+    color: $color-text-muted;
+  }
+
+  h4 {
+    margin: $space-sm 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  p {
+    margin: $space-xs 0 0;
+    font-size: 13px;
+    color: $color-text-secondary;
+  }
+}

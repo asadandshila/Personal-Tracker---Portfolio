@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <rect width="1100" height="620" fill="#F4F6FA"/>
+  <text x="550" y="44" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0F172A">Feature-Driven Folder Architecture Across All 3 Apps</text>
+  <text x="550" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#475569">Consistent Separation of shell/shared Infrastructure and Self-Contained feature Modules</text>
+
+  <!-- Server Card -->
+  <rect x="40" y="102" width="325" height="480" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="40" y="102" width="325" height="40" rx="14" fill="#0F172A"/>
+  <rect x="40" y="128" width="325" height="14" fill="#0F172A"/>
+  <text x="202" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">server/src (Express + Mongoose)</text>
+  <text x="58" y="170" font-family="Consolas, monospace" font-size="12" fill="#0F172A">├── app.js / server.js</text>
+  <text x="58" y="194" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">├── shared/</text>
+  <text x="58" y="216" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── config/env.js</text>
+  <text x="58" y="236" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── db/connectDatabase.js</text>
+  <text x="58" y="256" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── db/schemaOptions.js</text>
+  <text x="58" y="276" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── errors/AppError.js</text>
+  <text x="58" y="296" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── middleware/auth &amp; error</text>
+  <text x="58" y="316" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   └── utils/validation.js</text>
+  <text x="58" y="344" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#15803D">└── features/</text>
+  <text x="58" y="366" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── auth/</text>
+  <text x="58" y="385" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   service, token, controller, routes</text>
+  <text x="58" y="408" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── profile/</text>
+  <text x="58" y="427" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   model, validator, service, ctrl, routes</text>
+  <text x="58" y="450" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── habits/</text>
+  <text x="58" y="469" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   model, validator, service, ctrl, routes</text>
+  <text x="58" y="492" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── finance/</text>
+  <text x="58" y="511" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   model, validator, service, ctrl, routes</text>
+  <text x="58" y="534" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    └── tasks/</text>
+  <text x="58" y="553" font-family="Consolas, monospace" font-size="11" fill="#64748B">        model, validator, service, ctrl, routes</text>
+
+  <!-- Mobile Card -->
+  <rect x="387" y="102" width="325" height="480" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="387" y="102" width="325" height="40" rx="14" fill="#1D4ED8"/>
+  <rect x="387" y="128" width="325" height="14" fill="#1D4ED8"/>
+  <text x="549" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">mobile/src (React Native + Styles)</text>
+  <text x="405" y="170" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">├── shell/</text>
+  <text x="405" y="191" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   AppNavigator.js + .styles.js, theme.js</text>
+  <text x="405" y="216" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">├── shared/</text>
+  <text x="405" y="237" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── config/apiConfig.js</text>
+  <text x="405" y="257" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── api/apiClient.js</text>
+  <text x="405" y="277" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── storage/authStorage.js</text>
+  <text x="405" y="297" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   └── components/ (+ .styles.js)</text>
+  <text x="405" y="325" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#15803D">└── features/</text>
+  <text x="405" y="347" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── auth/</text>
+  <text x="405" y="366" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   LoginScreen.js + .styles.js, useAuth, api</text>
+  <text x="405" y="389" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── profile/</text>
+  <text x="405" y="408" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   ProfileScreen, DynamicFieldList (+ .styles)</text>
+  <text x="405" y="431" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    └── tracker/</text>
+  <text x="405" y="451" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── components/ (Menu, Screen + .styles)</text>
+  <text x="405" y="471" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── styles/trackerShared.styles.js</text>
+  <text x="405" y="491" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── habits/ (View + .styles, hook, api)</text>
+  <text x="405" y="511" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── finance/ (View + .styles, hook, api)</text>
+  <text x="405" y="531" font-family="Consolas, monospace" font-size="11" fill="#64748B">        └── tasks/ (View + .styles, hook, api)</text>
+
+  <!-- Web Card -->
+  <rect x="734" y="102" width="325" height="480" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="734" y="102" width="325" height="40" rx="14" fill="#1E3A8A"/>
+  <rect x="734" y="128" width="325" height="14" fill="#1E3A8A"/>
+  <text x="896" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">web/src (React + Vite + SCSS)</text>
+  <text x="752" y="170" font-family="Consolas, monospace" font-size="12" fill="#0F172A">├── styles/ (_tokens, _mixins, global)</text>
+  <text x="752" y="194" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">├── shell/</text>
+  <text x="752" y="214" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   AppShell.jsx + AppShell.scss</text>
+  <text x="752" y="238" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1D4ED8">├── shared/</text>
+  <text x="752" y="259" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── config/apiConfig.js</text>
+  <text x="752" y="279" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── api/apiClient.js</text>
+  <text x="752" y="299" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   ├── storage/authStorage.js</text>
+  <text x="752" y="319" font-family="Consolas, monospace" font-size="11.5" fill="#475569">│   └── components/ (+ .scss)</text>
+  <text x="752" y="347" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#15803D">└── features/</text>
+  <text x="752" y="369" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── auth/</text>
+  <text x="752" y="388" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   LoginScreen.jsx + .scss, useAuth, api</text>
+  <text x="752" y="411" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    ├── profile/</text>
+  <text x="752" y="430" font-family="Consolas, monospace" font-size="11" fill="#64748B">    │   ProfileScreen, DynamicFieldList (+ .scss)</text>
+  <text x="752" y="453" font-family="Consolas, monospace" font-size="11.5" fill="#0F172A">    └── tracker/</text>
+  <text x="752" y="473" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── components/ (Menu, Screen + .scss)</text>
+  <text x="752" y="493" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── styles/_tracker-shared.scss</text>
+  <text x="752" y="513" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── habits/ (View + .scss, hook, api)</text>
+  <text x="752" y="533" font-family="Consolas, monospace" font-size="11" fill="#64748B">        ├── finance/ (View + .scss, hook, api)</text>
+  <text x="752" y="553" font-family="Consolas, monospace" font-size="11" fill="#64748B">        └── tasks/ (View + .scss, hook, api)</text>
+</svg>

@@ -1,0 +1,105 @@
+@use '../../../styles/tokens' as *;
+@use '../../../styles/mixins' as *;
+
+.profile-screen {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  padding: $space-lg;
+  padding-bottom: 36px;
+
+  > aside {
+    background-color: $color-danger-soft;
+    border-radius: $radius-sm;
+    padding: $space-md;
+    color: $color-danger;
+    font-size: 13px;
+  }
+
+  > article {
+    @include card($space-lg, $radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+
+    > header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      > span {
+        width: 56px;
+        height: 56px;
+        border-radius: $radius-full;
+        background-color: $color-primary;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      > div {
+        display: flex;
+        gap: $space-sm;
+
+        button[data-action='edit'] {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background-color: $color-primary-soft;
+          color: $color-primary;
+          border: none;
+          border-radius: $radius-sm;
+          padding: 8px $space-md;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        button[data-action='cancel'] {
+          background: transparent;
+          border: 1px solid $color-border;
+          border-radius: $radius-sm;
+          padding: 8px $space-md;
+          font-size: 13px;
+          font-weight: 600;
+          color: $color-text-secondary;
+          cursor: pointer;
+        }
+
+        button[data-action='save'] {
+          @include primary-button;
+          padding: 8px $space-lg;
+        }
+      }
+    }
+
+    > div[data-view] {
+      display: flex;
+      flex-direction: column;
+      gap: $space-xs;
+
+      h2 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+        color: $color-text-primary;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        color: $color-text-secondary;
+        line-height: 1.5;
+      }
+    }
+
+    > div[data-form] {
+      display: flex;
+      flex-direction: column;
+      gap: $space-md;
+    }
+  }
+}
