@@ -40,7 +40,12 @@ export async function apiRequest(path, options = {}) {
     }
   }
 
-  if (response.status === 401 && !options.skipAuth && unauthorizedHandler) {
+  if (
+    response.status === 401 &&
+    !options.skipAuth &&
+    !options.skipUnauthorizedRedirect &&
+    unauthorizedHandler
+  ) {
     unauthorizedHandler();
   }
 

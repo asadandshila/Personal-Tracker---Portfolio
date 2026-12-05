@@ -1,7 +1,7 @@
 import { apiRequest } from '../../../shared/api/apiClient';
 
 export function fetchProfile() {
-  return apiRequest('/api/profile', { skipAuth: true });
+  return apiRequest('/api/profile', { skipUnauthorizedRedirect: true });
 }
 
 export function saveProfile(payload) {
