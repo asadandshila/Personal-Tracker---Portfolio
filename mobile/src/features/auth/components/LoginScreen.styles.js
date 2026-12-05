@@ -47,27 +47,6 @@ export const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.md,
   },
-  configToggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
-  },
-  configToggleText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: colors.primary,
-  },
-  serverBox: {
-    gap: spacing.xs,
-    padding: spacing.md,
-    borderRadius: radius.sm,
-    backgroundColor: colors.surfaceMuted,
-  },
-  helperText: {
-    fontSize: 12,
-    color: colors.textSecondary,
-    lineHeight: 17,
-  },
   errorBox: {
     flexDirection: 'row',
     alignItems: 'center',

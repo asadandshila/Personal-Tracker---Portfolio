@@ -1,0 +1,36 @@
+{
+  "name": "personal-tracker-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root workspace runner for Personal Tracker & Portfolio (Express API + React Native Android App)",
+  "scripts": {
+    "start": "npm --prefix server start",
+    "dev": "node ./node_modules/concurrently/dist/bin/index.js --names \"API,MOBILE\" --prefix-colors \"cyan,green\" \"npm --prefix server run dev\" \"npm --prefix mobile start\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:mobile": "npm --prefix mobile start",
+    "android": "npm --prefix mobile run android",
+    "web": "npm --prefix mobile run web",
+    "install:all": "node ./node_modules/concurrently/dist/bin/index.js --names \"SERVER,MOBILE\" --prefix-colors \"cyan,magenta\" \"npm --prefix server install\" \"npm --prefix mobile install\"",
+    "test": "node ./node_modules/concurrently/dist/bin/index.js --names \"SERVER-TEST,MOBILE-TEST\" --prefix-colors \"cyan,magenta\" \"npm --prefix server test\" \"npm --prefix mobile run test:apk-builder\"",
+    "test:server": "npm --prefix server test",
+    "test:mobile": "npm --prefix mobile run test:apk-builder",
+    "deploy": "npm --prefix server run deploy",
+    "deploy:hosted": "npm --prefix server run deploy:hosted",
+    "build:server": "npm --prefix server run build",
+    "build:local": "npm --prefix mobile run build:local",
+    "build:local:arm64": "npm --prefix mobile run apk:arm64",
+    "build:local:armv7": "npm --prefix mobile run apk:armv7",
+    "build:local:x86": "npm --prefix mobile run apk:x86",
+    "build:local:x86_64": "npm --prefix mobile run apk:x86_64",
+    "build:local:universal": "npm --prefix mobile run apk:universal",
+    "build:expo": "npm --prefix mobile run build:expo",
+    "build:expo:preview": "npm --prefix mobile run build:expo:preview",
+    "build:expo:local": "npm --prefix mobile run build:expo:local",
+    "release:local": "npm --prefix server test && node ./node_modules/concurrently/dist/bin/index.js --names \"HOSTED-DEPLOY,LOCAL-APK\" --prefix-colors \"cyan,blue\" \"npm --prefix server run deploy\" \"npm --prefix mobile run build:local\"",
+    "release:expo": "npm --prefix server test && node ./node_modules/concurrently/dist/bin/index.js --names \"HOSTED-DEPLOY,EXPO-BUILD\" --prefix-colors \"cyan,yellow\" \"npm --prefix server run deploy\" \"npm --prefix mobile run build:expo\"",
+    "release:all": "npm --prefix server test && node ./node_modules/concurrently/dist/bin/index.js --names \"HOSTED-DEPLOY,LOCAL-APK,EXPO-BUILD\" --prefix-colors \"cyan,blue,yellow\" \"npm --prefix server run deploy\" \"npm --prefix mobile run build:local\" \"npm --prefix mobile run build:expo\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

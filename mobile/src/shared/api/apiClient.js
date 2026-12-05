@@ -1,4 +1,5 @@
-import { getStoredApiBaseUrl, getStoredToken } from '../storage/authStorage';
+import { API_BASE_URL } from '../config/apiConfig';
+import { getStoredToken } from '../storage/authStorage';
 
 let unauthorizedHandler = null;
 
@@ -7,7 +8,7 @@ export function setUnauthorizedHandler(handler) {
 }
 
 export async function apiRequest(path, options = {}) {
-  const baseUrl = (options.baseUrlOverride || (await getStoredApiBaseUrl())).replace(/\/+$/, '');
+  const baseUrl = API_BASE_URL.replace(/\/+$/, '');
   const token = options.skipAuth ? null : await getStoredToken();
 
   const headers = {
@@ -25,7 +26,7 @@ export async function apiRequest(path, options = {}) {
     });
   } catch (networkError) {
     throw new Error(
-      `Unable to reach API at ${baseUrl}. Make sure the Express server is running (${networkError.message}).`,
+      `Unable to reach API at ${baseUrl}. Please check your internet connection (${networkError.message}).`,
     );
   }
 

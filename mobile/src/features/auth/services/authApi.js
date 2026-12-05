@@ -1,11 +1,10 @@
 import { apiRequest } from '../../../shared/api/apiClient';
 
-export function loginWithEnvPassword(password, baseUrlOverride) {
+export function loginWithEnvPassword(password) {
   return apiRequest('/api/auth/login', {
     method: 'POST',
     body: { password },
     skipAuth: true,
-    baseUrlOverride,
   });
 }
 

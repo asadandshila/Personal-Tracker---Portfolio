@@ -7,7 +7,17 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch-path=src src/server.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "build": "npm test",
+    "deploy": "npx --yes ezhst deploy --project project-7ea5d8b971 --app portfolio-app-11a49cc2",
+    "deploy:hosted": "npm test && npm run deploy",
+    "build:local": "npm --prefix ../mobile run build:local",
+    "build:expo": "npm --prefix ../mobile run build:expo",
+    "install:all": "node ./node_modules/concurrently/dist/bin/index.js --names \"SERVER,MOBILE\" --prefix-colors \"cyan,magenta\" \"npm install\" \"npm --prefix ../mobile install\"",
+    "dev:all": "node ./node_modules/concurrently/dist/bin/index.js --names \"API,MOBILE\" --prefix-colors \"cyan,green\" \"npm run dev\" \"npm --prefix ../mobile start\"",
+    "release:local": "npm test && node ./node_modules/concurrently/dist/bin/index.js --names \"HOSTED-DEPLOY,LOCAL-APK\" --prefix-colors \"cyan,blue\" \"npm run deploy\" \"npm run build:local\"",
+    "release:expo": "npm test && node ./node_modules/concurrently/dist/bin/index.js --names \"HOSTED-DEPLOY,EXPO-BUILD\" --prefix-colors \"cyan,yellow\" \"npm run deploy\" \"npm run build:expo\"",
+    "release:all": "npm test && node ./node_modules/concurrently/dist/bin/index.js --names \"HOSTED-DEPLOY,LOCAL-APK,EXPO-BUILD\" --prefix-colors \"cyan,blue,yellow\" \"npm run deploy\" \"npm run build:local\" \"npm run build:expo\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -16,5 +26,8 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.2"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

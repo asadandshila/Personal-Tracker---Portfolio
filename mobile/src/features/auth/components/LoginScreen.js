@@ -15,11 +15,9 @@ import { useAuth } from '../hooks/useAuth';
 import { styles } from './LoginScreen.styles';
 
 export function LoginScreen() {
-  const { login, apiBaseUrl } = useAuth();
+  const { login } = useAuth();
   const [password, setPassword] = useState('');
-  const [serverUrl, setServerUrl] = useState(apiBaseUrl);
   const [showPassword, setShowPassword] = useState(false);
-  const [showServerConfig, setShowServerConfig] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -32,7 +30,7 @@ export function LoginScreen() {
     setSubmitting(true);
     setError('');
     try {
-      await login(password, serverUrl);
+      await login(password);
     } catch (err) {
       setError(err.message || 'Login failed.');
     } finally {
@@ -78,33 +76,6 @@ export function LoginScreen() {
                 </Pressable>
               }
             />
-
-            <Pressable
-              style={styles.configToggle}
-              onPress={() => setShowServerConfig((prev) => !prev)}
-            >
-              <Ionicons name="server-outline" size={16} color={colors.primary} />
-              <Text style={styles.configToggleText}>
-                {showServerConfig ? 'Hide API Server URL' : 'Configure API Server URL'}
-              </Text>
-            </Pressable>
-
-            {showServerConfig ? (
-              <View style={styles.serverBox}>
-                <FormField
-                  label="Express API Base URL"
-                  value={serverUrl}
-                  onChangeText={setServerUrl}
-                  placeholder="http://10.0.2.2:4000"
-                  autoCapitalize="none"
-                  keyboardType="url"
-                />
-                <Text style={styles.helperText}>
-                  Android Emulator uses http://10.0.2.2:4000. Physical Android phones should use
-                  your computer LAN IP (e.g. http://192.168.1.10:4000).
-                </Text>
-              </View>
-            ) : null}
 
             {error ? (
               <View style={styles.errorBox}>
