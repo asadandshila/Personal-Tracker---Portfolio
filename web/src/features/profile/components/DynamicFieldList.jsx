@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import './DynamicFieldList.scss';
 
 export function DynamicFieldList({
@@ -6,8 +6,12 @@ export function DynamicFieldList({
   icon,
   items,
   isEditing,
+  saving = false,
   labelPlaceholder = 'Label (e.g. Home)',
   textPlaceholder = 'Details',
+  onStartEdit,
+  onCancelEdit,
+  onSaveEdit,
   onAddItem,
   onChangeItem,
   onRemoveItem,
@@ -20,11 +24,16 @@ export function DynamicFieldList({
           <span>{title}</span>
         </h3>
         {isEditing ? (
-          <button type="button" onClick={onAddItem}>
+          <button type="button" data-action="add" onClick={onAddItem} disabled={saving}>
             <Plus size={15} />
             <span>Add Field</span>
           </button>
-        ) : null}
+        ) : (
+          <button type="button" data-action="edit" onClick={onStartEdit}>
+            <Pencil size={14} />
+            <span>Edit</span>
+          </button>
+        )}
       </header>
 
       {items.length === 0 ? (
@@ -64,6 +73,22 @@ export function DynamicFieldList({
           )}
         </ul>
       )}
+
+      {isEditing ? (
+        <footer>
+          <button
+            type="button"
+            data-action="cancel"
+            onClick={onCancelEdit}
+            disabled={saving}
+          >
+            Cancel
+          </button>
+          <button type="button" data-action="save" onClick={onSaveEdit} disabled={saving}>
+            {saving ? 'Saving...' : 'Save'}
+          </button>
+        </footer>
+      ) : null}
     </section>
   );
 }

@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { fetchProfile, saveProfile } from '../services/profileApi';
 
-export function useProfile() {
+const ProfileContext = createContext(null);
+
+function useProfileState() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -47,4 +49,17 @@ export function useProfile() {
     refresh: load,
     updateProfile: update,
   };
+}
+
+export function ProfileProvider({ children }) {
+  const value = useProfileState();
+  return <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>;
+}
+
+export function useProfile() {
+  const context = useContext(ProfileContext);
+  if (!context) {
+    throw new Error('useProfile must be used inside ProfileProvider');
+  }
+  return context;
 }

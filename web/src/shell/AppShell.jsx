@@ -1,24 +1,40 @@
 import { LayoutGrid, LogOut, User } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import logoImg from '../assets/Logo.png';
 import { LoginScreen } from '../features/auth/components/LoginScreen';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import { ProfileScreen } from '../features/profile/components/ProfileScreen';
+import { ProfileProvider, useProfile } from '../features/profile/hooks/useProfile';
 import { TrackerScreen } from '../features/tracker/components/TrackerScreen';
 import { LoadingView } from '../shared/components/LoadingView';
+import { buildLocationPath, parseLocationPath } from '../shared/utils/navigationPath';
 import './AppShell.scss';
 
-export function AppShell() {
-  const { isBootstrapping, isAuthenticated, logout } = useAuth();
-  const [activePage, setActivePage] = useState('tracker');
+function AuthenticatedShell({ logout }) {
+  const { profile } = useProfile();
+  const [route, setRoute] = useState(() => parseLocationPath());
 
-  if (isBootstrapping) {
-    return <LoadingView message="Restoring session..." />;
+  useEffect(() => {
+    function handlePopState() {
+      setRoute(parseLocationPath());
+    }
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  function navigateTo(nextPage, nextTab = route.tab) {
+    const nextPath = buildLocationPath(nextPage, nextTab);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(null, '', nextPath);
+    }
+    setRoute(parseLocationPath(nextPath));
   }
 
-  if (!isAuthenticated) {
-    return <LoginScreen />;
-  }
+  const activePage = route.page;
+  const headerTitle =
+    activePage === 'profile'
+      ? profile?.name?.trim() || 'Personal Profile'
+      : 'Personal Tracker';
 
   function handleLogout() {
     if (window.confirm('Sign out and return to password screen?')) {
@@ -32,7 +48,7 @@ export function AppShell() {
         <header>
           <div>
             <img src={logoImg} alt="Logo" />
-            <h1>{activePage === 'profile' ? 'Personal Profile' : 'Personal Tracker'}</h1>
+            <h1>{headerTitle}</h1>
           </div>
           <button type="button" onClick={handleLogout}>
             <LogOut size={17} />
@@ -40,13 +56,22 @@ export function AppShell() {
           </button>
         </header>
 
-        <main>{activePage === 'profile' ? <ProfileScreen /> : <TrackerScreen />}</main>
+        <main>
+          {activePage === 'profile' ? (
+            <ProfileScreen />
+          ) : (
+            <TrackerScreen
+              activeTab={route.tab}
+              onSelectTab={(nextTab) => navigateTo('tracker', nextTab)}
+            />
+          )}
+        </main>
 
         <nav aria-label="Primary navigation">
           <button
             type="button"
             data-active={activePage === 'profile'}
-            onClick={() => setActivePage('profile')}
+            onClick={() => navigateTo('profile')}
           >
             <User size={20} />
             <span>Profile</span>
@@ -55,7 +80,7 @@ export function AppShell() {
           <button
             type="button"
             data-active={activePage === 'tracker'}
-            onClick={() => setActivePage('tracker')}
+            onClick={() => navigateTo('tracker', route.tab)}
           >
             <LayoutGrid size={20} />
             <span>Tracker</span>
@@ -63,5 +88,23 @@ export function AppShell() {
         </nav>
       </div>
     </div>
+  );
+}
+
+export function AppShell() {
+  const { isBootstrapping, isAuthenticated, logout } = useAuth();
+
+  if (isBootstrapping) {
+    return <LoadingView message="Restoring session..." />;
+  }
+
+  if (!isAuthenticated) {
+    return <LoginScreen />;
+  }
+
+  return (
+    <ProfileProvider>
+      <AuthenticatedShell logout={logout} />
+    </ProfileProvider>
   );
 }

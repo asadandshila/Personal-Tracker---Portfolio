@@ -369,3 +369,34 @@ test('tasks tracker returns tasks sorted by dateTime', async () => {
   assert.equal(toggle.status, 200);
   assert.equal(toggle.data.task.checked, true);
 });
+
+test('CORS allows web.asad.suyena.com and blocks unauthorized origins', async () => {
+  const preflight = await fetch(`${baseUrl}/api/health`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'https://web.asad.suyena.com',
+      'Access-Control-Request-Method': 'GET',
+      'Access-Control-Request-Headers': 'Authorization, Content-Type',
+    },
+  });
+  assert.equal(preflight.status, 204);
+  assert.equal(
+    preflight.headers.get('access-control-allow-origin'),
+    'https://web.asad.suyena.com',
+  );
+
+  const allowedGet = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: 'https://web.asad.suyena.com' },
+  });
+  assert.equal(allowedGet.status, 200);
+  assert.equal(
+    allowedGet.headers.get('access-control-allow-origin'),
+    'https://web.asad.suyena.com',
+  );
+
+  const blocked = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: 'https://unauthorized.example.com' },
+  });
+  assert.equal(blocked.status, 403);
+  assert.equal(blocked.headers.get('access-control-allow-origin'), null);
+});

@@ -20,86 +20,121 @@
     @include card($space-lg, $radius-lg);
     display: flex;
     flex-direction: column;
-    gap: $space-md;
+    gap: $space-lg;
 
-    > header {
+    > section {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: $space-md;
 
-      > span {
-        width: 56px;
-        height: 56px;
-        border-radius: $radius-full;
-        background-color: $color-primary;
-        color: #ffffff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        font-weight: 800;
+      &[data-section='motto'] {
+        border-top: 1px solid $color-border;
+        padding-top: $space-md;
+        gap: $space-sm;
       }
 
-      > div {
+      > header {
         display: flex;
-        gap: $space-sm;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-md;
+
+        [data-identity] {
+          display: flex;
+          align-items: center;
+          gap: $space-md;
+          min-width: 0;
+
+          [data-avatar] {
+            width: 56px;
+            height: 56px;
+            flex-shrink: 0;
+            border-radius: $radius-full;
+            background-color: $color-primary;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+          }
+
+          > div {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+
+            h2 {
+              margin: 0;
+              font-size: 21px;
+              font-weight: 800;
+              color: $color-text-primary;
+            }
+          }
+        }
+
+        small {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 12px;
+          font-weight: 700;
+          color: $color-primary;
+          text-transform: uppercase;
+          letter-spacing: 0.4px;
+        }
 
         button[data-action='edit'] {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          gap: 5px;
+          flex-shrink: 0;
           background-color: $color-primary-soft;
           color: $color-primary;
           border: none;
           border-radius: $radius-sm;
-          padding: 8px $space-md;
-          font-size: 13px;
+          padding: 6px $space-md;
+          font-size: 12px;
           font-weight: 700;
           cursor: pointer;
         }
-
-        button[data-action='cancel'] {
-          background: transparent;
-          border: 1px solid $color-border;
-          border-radius: $radius-sm;
-          padding: 8px $space-md;
-          font-size: 13px;
-          font-weight: 600;
-          color: $color-text-secondary;
-          cursor: pointer;
-        }
-
-        button[data-action='save'] {
-          @include primary-button;
-          padding: 8px $space-lg;
-        }
-      }
-    }
-
-    > div[data-view] {
-      display: flex;
-      flex-direction: column;
-      gap: $space-xs;
-
-      h2 {
-        margin: 0;
-        font-size: 22px;
-        font-weight: 800;
-        color: $color-text-primary;
       }
 
-      p {
+      > p {
         margin: 0;
         font-size: 14px;
         color: $color-text-secondary;
         line-height: 1.5;
       }
-    }
 
-    > div[data-form] {
-      display: flex;
-      flex-direction: column;
-      gap: $space-md;
+      > div[data-form] {
+        display: flex;
+        flex-direction: column;
+        gap: $space-md;
+
+        > footer {
+          display: flex;
+          justify-content: flex-end;
+          gap: $space-sm;
+
+          button[data-action='cancel'] {
+            background: transparent;
+            border: 1px solid $color-border;
+            border-radius: $radius-sm;
+            padding: 8px $space-md;
+            font-size: 13px;
+            font-weight: 600;
+            color: $color-text-secondary;
+            cursor: pointer;
+          }
+
+          button[data-action='save'] {
+            @include primary-button;
+            padding: 8px $space-lg;
+          }
+        }
+      }
     }
   }
 }

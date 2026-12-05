@@ -26,12 +26,33 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     padding: spacing.lg,
+    gap: spacing.lg,
+  },
+  nameSection: {
     gap: spacing.md,
   },
   heroTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: spacing.md,
+  },
+  identityRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  nameBlock: {
+    flex: 1,
+    gap: 2,
+  },
+  fieldCaption: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.primary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
   },
   avatar: {
     width: 56,
@@ -46,23 +67,27 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '800',
   },
-  heroActions: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
   editBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 5,
     backgroundColor: colors.primarySoft,
     paddingHorizontal: spacing.md,
-    paddingVertical: 8,
+    paddingVertical: 6,
     borderRadius: radius.sm,
   },
   editBtnText: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
     color: colors.primary,
+  },
+  inlineEditForm: {
+    gap: spacing.md,
+  },
+  inlineActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: spacing.sm,
   },
   primaryBtn: {
     backgroundColor: colors.primary,
@@ -87,11 +112,24 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
   },
-  heroInfo: {
-    gap: spacing.xs,
+  mottoSection: {
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    paddingTop: spacing.md,
+    gap: spacing.sm,
+  },
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  mottoTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   name: {
-    fontSize: 22,
+    fontSize: 21,
     fontWeight: '800',
     color: colors.textPrimary,
   },
@@ -99,8 +137,5 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.textSecondary,
     lineHeight: 21,
-  },
-  heroEditForm: {
-    gap: spacing.md,
   },
 });

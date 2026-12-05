@@ -9,19 +9,53 @@ import { Profile } from './features/profile/profile.model.js';
 import { createProfileRoutes } from './features/profile/profile.routes.js';
 import { Task } from './features/tasks/task.model.js';
 import { createTasksRoutes } from './features/tasks/tasks.routes.js';
+import { parseCorsOrigins } from './shared/config/env.js';
 import { createAuthMiddleware } from './shared/middleware/authMiddleware.js';
 import { errorHandler, notFoundHandler } from './shared/middleware/errorHandler.js';
+
+function createCorsOptions(env) {
+  const allowedOrigins =
+    Array.isArray(env?.corsOrigins) && env.corsOrigins.length > 0
+      ? env.corsOrigins.map((item) => String(item).trim().replace(/\/+$/, ''))
+      : parseCorsOrigins();
+
+  return {
+    origin(origin, callback) {
+      // Allow native mobile clients and direct CLI/health requests without an Origin header.
+      if (!origin || allowedOrigins.includes('*')) {
+        callback(null, true);
+        return;
+      }
+
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalized)) {
+        callback(null, true);
+        return;
+      }
+
+      const err = new Error(`Origin not allowed by CORS: ${origin}`);
+      err.statusCode = 403;
+      callback(err);
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+    optionsSuccessStatus: 204,
+  };
+}
 
 export function createApp(env, models = {}) {
   const app = express();
   const requireAuth = createAuthMiddleware(env);
+  const corsMiddleware = cors(createCorsOptions(env));
 
   const profileModel = models.Profile || Profile;
   const habitModel = models.Habit || Habit;
   const financeModel = models.FinanceTransaction || FinanceTransaction;
   const taskModel = models.Task || Task;
 
-  app.use(cors());
+  app.use(corsMiddleware);
+  app.options('*', corsMiddleware);
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {

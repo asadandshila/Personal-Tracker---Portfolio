@@ -26,9 +26,46 @@
       }
     }
 
-    button {
+    button[data-action='add'] {
       @include pill-button;
       padding: 6px $space-md;
+    }
+
+    button[data-action='edit'] {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: $color-primary-soft;
+      color: $color-primary;
+      border: none;
+      border-radius: $radius-sm;
+      padding: 6px $space-md;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  }
+
+  > footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-sm;
+    padding-top: $space-xs;
+
+    button[data-action='cancel'] {
+      background: transparent;
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      padding: 8px $space-md;
+      font-size: 13px;
+      font-weight: 600;
+      color: $color-text-secondary;
+      cursor: pointer;
+    }
+
+    button[data-action='save'] {
+      @include primary-button;
+      padding: 8px $space-lg;
     }
   }
 

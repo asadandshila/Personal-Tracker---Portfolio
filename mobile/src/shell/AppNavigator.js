@@ -5,22 +5,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LoginScreen } from '../features/auth/components/LoginScreen';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import { ProfileScreen } from '../features/profile/components/ProfileScreen';
+import { ProfileProvider, useProfile } from '../features/profile/hooks/useProfile';
 import { TrackerScreen } from '../features/tracker/components/TrackerScreen';
 import { LoadingView } from '../shared/components/LoadingView';
 import { styles } from './AppNavigator.styles';
 import { colors } from './theme';
 
-export function AppNavigator() {
-  const { isBootstrapping, isAuthenticated, logout } = useAuth();
+function AuthenticatedNavigator({ logout }) {
+  const { profile } = useProfile();
   const [activePage, setActivePage] = useState('tracker');
-
-  if (isBootstrapping) {
-    return <LoadingView message="Restoring session..." />;
-  }
-
-  if (!isAuthenticated) {
-    return <LoginScreen />;
-  }
 
   function handleLogout() {
     Alert.alert('Lock Workspace', 'Sign out and return to password screen?', [
@@ -29,11 +22,16 @@ export function AppNavigator() {
     ]);
   }
 
+  const headerTitle =
+    activePage === 'profile'
+      ? profile?.name?.trim() || 'Personal Profile'
+      : 'Personal Tracker';
+
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>
-          {activePage === 'profile' ? 'Personal Profile' : 'Personal Tracker'}
+        <Text style={styles.headerTitle} numberOfLines={1}>
+          {headerTitle}
         </Text>
         <Pressable style={styles.logoutBtn} onPress={handleLogout} hitSlop={8}>
           <Ionicons name="log-out-outline" size={18} color={colors.textSecondary} />
@@ -85,5 +83,23 @@ export function AppNavigator() {
         </Pressable>
       </View>
     </SafeAreaView>
+  );
+}
+
+export function AppNavigator() {
+  const { isBootstrapping, isAuthenticated, logout } = useAuth();
+
+  if (isBootstrapping) {
+    return <LoadingView message="Restoring session..." />;
+  }
+
+  if (!isAuthenticated) {
+    return <LoginScreen />;
+  }
+
+  return (
+    <ProfileProvider>
+      <AuthenticatedNavigator logout={logout} />
+    </ProfileProvider>
   );
 }

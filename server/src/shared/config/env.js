@@ -8,6 +8,25 @@ const serverRoot = path.resolve(__dirname, '../../..');
 
 dotenv.config({ path: path.join(serverRoot, '.env') });
 
+const DEFAULT_CORS_ORIGINS = [
+  'https://web.asad.suyena.com',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+];
+
+export function parseCorsOrigins(rawValue) {
+  const configured = String(rawValue || '')
+    .split(',')
+    .map((item) => item.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
+  if (configured.includes('*')) {
+    return ['*'];
+  }
+
+  return Array.from(new Set([...DEFAULT_CORS_ORIGINS, ...configured]));
+}
+
 export function getEnvConfig() {
   const appPassword = process.env.APP_PASSWORD;
   if (!appPassword || !appPassword.trim()) {
@@ -18,11 +37,13 @@ export function getEnvConfig() {
   const mongoUri =
     process.env.MONGODB_URI?.trim() || 'mongodb://127.0.0.1:27017/personal_tracker';
   const tokenSecret = process.env.TOKEN_SECRET || 'personal-tracker-secret';
+  const corsOrigins = parseCorsOrigins(process.env.CORS_ORIGINS);
 
   return {
     port,
     appPassword,
     tokenSecret,
     mongoUri,
+    corsOrigins,
   };
 }

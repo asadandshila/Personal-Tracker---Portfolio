@@ -1,4 +1,4 @@
-import { GraduationCap, MapPin, Pencil } from 'lucide-react';
+import { GraduationCap, MapPin, Pencil, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FormField } from '../../../shared/components/FormField';
 import { LoadingView } from '../../../shared/components/LoadingView';
@@ -12,7 +12,12 @@ function createTempId(prefix) {
 
 export function ProfileScreen() {
   const { profile, loading, saving, error, updateProfile } = useProfile();
-  const [isEditing, setIsEditing] = useState(false);
+  const [editing, setEditing] = useState({
+    name: false,
+    bio: false,
+    addresses: false,
+    education: false,
+  });
   const [validationError, setValidationError] = useState('');
   const [draft, setDraft] = useState({
     name: '',
@@ -22,18 +27,40 @@ export function ProfileScreen() {
   });
 
   useEffect(() => {
-    if (profile) {
-      setDraft({
-        name: profile.name || '',
-        bio: profile.bio || '',
-        addresses: (profile.addresses || []).map((item) => ({ ...item })),
-        education: (profile.education || []).map((item) => ({ ...item })),
-      });
-    }
-  }, [profile]);
+    if (!profile) return;
+    setDraft((prev) => ({
+      name: editing.name ? prev.name : profile.name || '',
+      bio: editing.bio ? prev.bio : profile.bio || '',
+      addresses: editing.addresses
+        ? prev.addresses
+        : (profile.addresses || []).map((item) => ({ ...item })),
+      education: editing.education
+        ? prev.education
+        : (profile.education || []).map((item) => ({ ...item })),
+    }));
+  }, [profile, editing.name, editing.bio, editing.addresses, editing.education]);
 
   if (loading && !profile) {
     return <LoadingView message="Loading profile..." />;
+  }
+
+  function startSectionEdit(sectionKey) {
+    setValidationError('');
+    setEditing((prev) => ({ ...prev, [sectionKey]: true }));
+  }
+
+  function cancelSectionEdit(sectionKey) {
+    setValidationError('');
+    if (profile) {
+      setDraft((prev) => ({
+        ...prev,
+        [sectionKey]:
+          sectionKey === 'addresses' || sectionKey === 'education'
+            ? (profile[sectionKey] || []).map((item) => ({ ...item }))
+            : profile[sectionKey] || '',
+      }));
+    }
+    setEditing((prev) => ({ ...prev, [sectionKey]: false }));
   }
 
   function updateDynamicField(sectionKey, index, field, value) {
@@ -59,51 +86,62 @@ export function ProfileScreen() {
     }));
   }
 
-  function handleCancel() {
+  async function saveSection(sectionKey) {
     setValidationError('');
-    if (profile) {
-      setDraft({
-        name: profile.name || '',
-        bio: profile.bio || '',
-        addresses: (profile.addresses || []).map((item) => ({ ...item })),
-        education: (profile.education || []).map((item) => ({ ...item })),
-      });
-    }
-    setIsEditing(false);
-  }
-
-  async function handleSave() {
-    setValidationError('');
-    if (!draft.name.trim()) {
-      setValidationError('Name is required.');
+    const effectiveName = (
+      sectionKey === 'name' ? draft.name : profile?.name || draft.name
+    ).trim();
+    if (!effectiveName) {
+      setValidationError('Please enter and save your Name first.');
+      if (sectionKey !== 'name') {
+        startSectionEdit('name');
+      }
       return;
     }
 
-    const hasIncompleteAddress = draft.addresses.some(
-      (item) => !item.label.trim() || !item.text.trim(),
-    );
-    if (hasIncompleteAddress) {
-      setValidationError('Every Address entry must have both Label and Text.');
-      return;
+    if (sectionKey === 'addresses') {
+      const hasIncompleteAddress = draft.addresses.some(
+        (item) => !item.label.trim() || !item.text.trim(),
+      );
+      if (hasIncompleteAddress) {
+        setValidationError('Every Address entry must have both Label and Text.');
+        return;
+      }
     }
 
-    const hasIncompleteEdu = draft.education.some(
-      (item) => !item.label.trim() || !item.text.trim(),
-    );
-    if (hasIncompleteEdu) {
-      setValidationError('Every Educational Info entry must have both Label and Text.');
-      return;
+    if (sectionKey === 'education') {
+      const hasIncompleteEdu = draft.education.some(
+        (item) => !item.label.trim() || !item.text.trim(),
+      );
+      if (hasIncompleteEdu) {
+        setValidationError('Every Educational Info entry must have both Label and Text.');
+        return;
+      }
     }
+
+    const payload = {
+      name: effectiveName,
+      bio: sectionKey === 'bio' ? draft.bio : profile?.bio || '',
+      addresses:
+        sectionKey === 'addresses'
+          ? draft.addresses
+          : (profile?.addresses || []).map((item) => ({ ...item })),
+      education:
+        sectionKey === 'education'
+          ? draft.education
+          : (profile?.education || []).map((item) => ({ ...item })),
+    };
 
     try {
-      await updateProfile(draft);
-      setIsEditing(false);
+      await updateProfile(payload);
+      setEditing((prev) => ({ ...prev, [sectionKey]: false }));
     } catch (err) {
       setValidationError(err.message || 'Could not update profile.');
     }
   }
 
-  const initials = (draft.name || 'U')
+  const displayName = editing.name ? draft.name : profile?.name || '';
+  const initials = (displayName || 'U')
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
@@ -115,63 +153,112 @@ export function ProfileScreen() {
       {error || validationError ? <aside>{validationError || error}</aside> : null}
 
       <article>
-        <header>
-          <span>{initials || 'U'}</span>
-          <div>
-            {isEditing ? (
-              <>
+        <section data-section="name">
+          <header>
+            <div data-identity>
+              <span data-avatar>{initials || 'U'}</span>
+              <div>
+                <small>Name</small>
+                <h2>{profile?.name || 'Your Name'}</h2>
+              </div>
+            </div>
+            {!editing.name ? (
+              <button type="button" data-action="edit" onClick={() => startSectionEdit('name')}>
+                <Pencil size={14} />
+                <span>Edit</span>
+              </button>
+            ) : null}
+          </header>
+
+          {editing.name ? (
+            <div data-form>
+              <FormField
+                label="Name"
+                value={draft.name}
+                onChange={(name) => setDraft((prev) => ({ ...prev, name }))}
+                placeholder="Your full name"
+              />
+              <footer>
                 <button
                   type="button"
                   data-action="cancel"
-                  onClick={handleCancel}
+                  onClick={() => cancelSectionEdit('name')}
                   disabled={saving}
                 >
                   Cancel
                 </button>
-                <button type="button" data-action="save" onClick={handleSave} disabled={saving}>
+                <button
+                  type="button"
+                  data-action="save"
+                  onClick={() => saveSection('name')}
+                  disabled={saving}
+                >
                   {saving ? 'Saving...' : 'Save'}
                 </button>
-              </>
-            ) : (
-              <button type="button" data-action="edit" onClick={() => setIsEditing(true)}>
-                <Pencil size={15} />
-                <span>Edit Profile</span>
-              </button>
-            )}
-          </div>
-        </header>
+              </footer>
+            </div>
+          ) : null}
+        </section>
 
-        {isEditing ? (
-          <div data-form>
-            <FormField
-              label="Name"
-              value={draft.name}
-              onChange={(name) => setDraft((prev) => ({ ...prev, name }))}
-              placeholder="Your full name"
-            />
-            <FormField
-              label="Bio / Motto"
-              value={draft.bio}
-              onChange={(bio) => setDraft((prev) => ({ ...prev, bio }))}
-              placeholder="Your bio or personal motto"
-              multiline
-            />
-          </div>
-        ) : (
-          <div data-view>
-            <h2>{profile?.name || 'Your Name'}</h2>
+        <section data-section="motto">
+          <header>
+            <small>
+              <Sparkles size={15} />
+              <span>Motto</span>
+            </small>
+            {!editing.bio ? (
+              <button type="button" data-action="edit" onClick={() => startSectionEdit('bio')}>
+                <Pencil size={14} />
+                <span>Edit</span>
+              </button>
+            ) : null}
+          </header>
+
+          {editing.bio ? (
+            <div data-form>
+              <FormField
+                label="Motto"
+                value={draft.bio}
+                onChange={(bio) => setDraft((prev) => ({ ...prev, bio }))}
+                placeholder="Your bio or personal motto"
+                multiline
+              />
+              <footer>
+                <button
+                  type="button"
+                  data-action="cancel"
+                  onClick={() => cancelSectionEdit('bio')}
+                  disabled={saving}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  data-action="save"
+                  onClick={() => saveSection('bio')}
+                  disabled={saving}
+                >
+                  {saving ? 'Saving...' : 'Save'}
+                </button>
+              </footer>
+            </div>
+          ) : (
             <p>{profile?.bio || 'Add a bio or personal motto to introduce yourself.'}</p>
-          </div>
-        )}
+          )}
+        </section>
       </article>
 
       <DynamicFieldList
         title="Address"
         icon={<MapPin size={18} />}
         items={draft.addresses}
-        isEditing={isEditing}
+        isEditing={editing.addresses}
+        saving={saving}
         labelPlaceholder="Label (e.g. Home, Present, Office)"
         textPlaceholder="Address details"
+        onStartEdit={() => startSectionEdit('addresses')}
+        onCancelEdit={() => cancelSectionEdit('addresses')}
+        onSaveEdit={() => saveSection('addresses')}
         onAddItem={() => addDynamicField('addresses', 'addr')}
         onChangeItem={(index, field, value) =>
           updateDynamicField('addresses', index, field, value)
@@ -183,9 +270,13 @@ export function ProfileScreen() {
         title="Educational Info"
         icon={<GraduationCap size={18} />}
         items={draft.education}
-        isEditing={isEditing}
+        isEditing={editing.education}
+        saving={saving}
         labelPlaceholder="Label (e.g. Degree, Institution)"
         textPlaceholder="Institution, major, year or details"
+        onStartEdit={() => startSectionEdit('education')}
+        onCancelEdit={() => cancelSectionEdit('education')}
+        onSaveEdit={() => saveSection('education')}
         onAddItem={() => addDynamicField('education', 'edu')}
         onChangeItem={(index, field, value) =>
           updateDynamicField('education', index, field, value)

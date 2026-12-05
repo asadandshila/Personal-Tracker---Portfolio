@@ -8,8 +8,12 @@ export function DynamicFieldList({
   icon,
   items,
   isEditing,
+  saving = false,
   labelPlaceholder = 'Label (e.g. Home)',
   textPlaceholder = 'Details',
+  onStartEdit,
+  onCancelEdit,
+  onSaveEdit,
   onAddItem,
   onChangeItem,
   onRemoveItem,
@@ -22,11 +26,16 @@ export function DynamicFieldList({
           <Text style={styles.sectionTitle}>{title}</Text>
         </View>
         {isEditing ? (
-          <Pressable style={styles.addBtn} onPress={onAddItem}>
+          <Pressable style={styles.addBtn} onPress={onAddItem} disabled={saving}>
             <Ionicons name="add" size={16} color={colors.primary} />
             <Text style={styles.addBtnText}>Add Field</Text>
           </Pressable>
-        ) : null}
+        ) : (
+          <Pressable style={styles.editBtn} onPress={onStartEdit}>
+            <Ionicons name="create-outline" size={15} color={colors.primary} />
+            <Text style={styles.editBtnText}>Edit</Text>
+          </Pressable>
+        )}
       </View>
 
       {items.length === 0 ? (
@@ -67,6 +76,17 @@ export function DynamicFieldList({
           )}
         </View>
       )}
+
+      {isEditing ? (
+        <View style={styles.footerActions}>
+          <Pressable style={styles.secondaryBtn} onPress={onCancelEdit} disabled={saving}>
+            <Text style={styles.secondaryBtnText}>Cancel</Text>
+          </Pressable>
+          <Pressable style={styles.primaryBtn} onPress={onSaveEdit} disabled={saving}>
+            <Text style={styles.primaryBtnText}>{saving ? 'Saving...' : 'Save'}</Text>
+          </Pressable>
+        </View>
+      ) : null}
     </View>
   );
 }

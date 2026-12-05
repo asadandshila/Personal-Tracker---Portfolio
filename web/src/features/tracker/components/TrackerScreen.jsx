@@ -5,8 +5,17 @@ import { TaskTrackerView } from '../tasks/components/TaskTrackerView';
 import { TrackerMenu } from './TrackerMenu';
 import './TrackerScreen.scss';
 
-export function TrackerScreen() {
-  const [activeTab, setActiveTab] = useState('habit');
+export function TrackerScreen({ activeTab: controlledTab, onSelectTab }) {
+  const [localTab, setLocalTab] = useState('habit');
+  const activeTab = controlledTab ?? localTab;
+
+  function handleSelectTab(nextTab) {
+    if (onSelectTab) {
+      onSelectTab(nextTab);
+    } else {
+      setLocalTab(nextTab);
+    }
+  }
 
   function renderSelectedTracker() {
     switch (activeTab) {
@@ -22,7 +31,7 @@ export function TrackerScreen() {
 
   return (
     <div className="tracker-screen">
-      <TrackerMenu activeTab={activeTab} onSelectTab={setActiveTab} />
+      <TrackerMenu activeTab={activeTab} onSelectTab={handleSelectTab} />
       {renderSelectedTracker()}
     </div>
   );
